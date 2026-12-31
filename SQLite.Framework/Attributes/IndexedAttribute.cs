@@ -49,6 +49,12 @@ public class IndexedAttribute : Attribute
     public SQLiteCollation Collation { get; init; }
 
     /// <summary>
+    /// The collation name for this index column. Leave <see cref="Collation" /> at
+    /// <see cref="SQLiteCollation.Inherit" /> when setting a name.
+    /// </summary>
+    public string? CollationName { get; init; }
+
+    /// <summary>
     /// Sort direction for this column inside the index. The default
     /// <see cref="SQLiteIndexDirection.Inherit" /> emits no clause. Set to
     /// <see cref="SQLiteIndexDirection.Descending" /> to store the column in reverse order so

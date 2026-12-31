@@ -133,6 +133,27 @@ public sealed class SQLiteEntityTypeBuilder<[DynamicallyAccessedMembers(Dynamica
     }
 
     /// <summary>
+    /// Sets the default collation for a column. Use <see cref="SQLiteCollation.Inherit" />
+    /// to clear a collation set by an attribute.
+    /// </summary>
+    public SQLiteEntityTypeBuilder<T> HasCollation<TValue>(Expression<Func<T, TValue>> column, SQLiteCollation collation)
+    {
+        ArgumentNullException.ThrowIfNull(column);
+        ResolveTargetColumn(column).CollationName = CollationSql.GetName(collation);
+        return this;
+    }
+
+    /// <summary>
+    /// Sets the default collation for a column by name. Register custom collations on each connection.
+    /// </summary>
+    public SQLiteEntityTypeBuilder<T> HasCollation<TValue>(Expression<Func<T, TValue>> column, string collationName)
+    {
+        ArgumentNullException.ThrowIfNull(column);
+        ResolveTargetColumn(column).CollationName = CollationSql.ValidateName(collationName);
+        return this;
+    }
+
+    /// <summary>
     /// Sets whether the column allows NULL. <c>IsRequired()</c> (the default) makes it NOT NULL, the
     /// same as the <c>[Required]</c> attribute. Pass <see langword="false" /> to allow NULL.
     /// </summary>
@@ -220,6 +241,18 @@ public sealed class SQLiteEntityTypeBuilder<[DynamicallyAccessedMembers(Dynamica
     }
 
     /// <summary>
+    /// Adds an index with built-in collations and sort directions.
+    /// </summary>
+#if SQLITE_FRAMEWORK_OS_BUNDLED_SQLITE
+    [UnsupportedOSPlatform("ios")]
+    [SupportedOSPlatform("ios10.0")]
+#endif
+    public SQLiteEntityTypeBuilder<T> Index<TKey>(Expression<Func<T, TKey>> column, string? name, bool unique, Expression<Func<T, bool>>? filter, SQLiteCollation collation, SQLiteCollation[]? collations, SQLiteIndexDirection direction, SQLiteIndexDirection[]? directions)
+    {
+        return Index(column, name, unique, filter, collation, collations, direction, directions, null, null);
+    }
+
+    /// <summary>
     /// Adds an index. Pass a single property for a single-column index, an anonymous object
     /// (<c>b =&gt; new { b.A, b.B }</c>) for a composite index or any expression for an expression
     /// index. Optionally limit it to rows matching <paramref name="filter" /> for a partial index
@@ -233,11 +266,13 @@ public sealed class SQLiteEntityTypeBuilder<[DynamicallyAccessedMembers(Dynamica
     /// <param name="collations">Per-slot collations for a composite index.</param>
     /// <param name="direction">Sort direction applied to every slot.</param>
     /// <param name="directions">Per-slot sort directions for a composite index.</param>
+    /// <param name="collationName">Collation name applied to every slot.</param>
+    /// <param name="collationNames">Names for each slot. Use null for a slot that uses its built-in or inherited collation.</param>
 #if SQLITE_FRAMEWORK_OS_BUNDLED_SQLITE
     [UnsupportedOSPlatform("ios")]
     [SupportedOSPlatform("ios10.0")]
 #endif
-    public SQLiteEntityTypeBuilder<T> Index<TKey>(Expression<Func<T, TKey>> column, string? name = null, bool unique = false, Expression<Func<T, bool>>? filter = null, SQLiteCollation collation = SQLiteCollation.Inherit, SQLiteCollation[]? collations = null, SQLiteIndexDirection direction = SQLiteIndexDirection.Inherit, SQLiteIndexDirection[]? directions = null)
+    public SQLiteEntityTypeBuilder<T> Index<TKey>(Expression<Func<T, TKey>> column, string? name = null, bool unique = false, Expression<Func<T, bool>>? filter = null, SQLiteCollation collation = SQLiteCollation.Inherit, SQLiteCollation[]? collations = null, SQLiteIndexDirection direction = SQLiteIndexDirection.Inherit, SQLiteIndexDirection[]? directions = null, string? collationName = null, string?[]? collationNames = null)
     {
         ArgumentNullException.ThrowIfNull(column);
 
@@ -297,17 +332,20 @@ public sealed class SQLiteEntityTypeBuilder<[DynamicallyAccessedMembers(Dynamica
             plainColumnNames = null;
         }
 
-        SQLiteCollation[] columnCollations;
-        if (collations != null)
+        if (collations != null && collations.Length != items.Length)
         {
-            if (collations.Length != items.Length)
-                throw new ArgumentException($"Expected {items.Length} collation(s) to match the number of indexed columns, got {collations.Length}.", nameof(collations));
-            columnCollations = collations;
+            throw new ArgumentException($"Expected {items.Length} collation(s) to match the number of indexed columns, got {collations.Length}.", nameof(collations));
         }
-        else
+        if (collationNames != null && collationNames.Length != items.Length)
         {
-            columnCollations = new SQLiteCollation[items.Length];
-            Array.Fill(columnCollations, collation);
+            throw new ArgumentException($"Expected {items.Length} collation names to match the indexed columns, got {collationNames.Length}.", nameof(collationNames));
+        }
+
+        string?[] columnCollations = new string?[items.Length];
+        for (int i = 0; i < items.Length; i++)
+        {
+            columnCollations[i] = CollationSql.GetName(collations?[i] ?? collation,
+                collationNames == null ? collationName : collationNames[i]);
         }
 
         SQLiteIndexDirection[] columnDirections;

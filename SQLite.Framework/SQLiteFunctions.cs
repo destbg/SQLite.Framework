@@ -344,9 +344,18 @@ public static class SQLiteFunctions
 
     /// <summary>
     /// Wraps <paramref name="value" /> in a <c>COLLATE</c> clause so the surrounding comparison or
-    /// sort uses the given collation. <see cref="SQLiteCollation.Binary" /> emits no clause.
+    /// sort uses the given collation. <see cref="SQLiteCollation.Inherit" /> emits no clause.
     /// </summary>
     public static string Collate(string value, SQLiteCollation collation)
+    {
+        throw new InvalidOperationException(OutsideQuery);
+    }
+
+    /// <summary>
+    /// Applies a named collation to a comparison or sort. The name must be constant
+    /// for the query. Register custom collations on each connection.
+    /// </summary>
+    public static string Collate(string value, string collationName)
     {
         throw new InvalidOperationException(OutsideQuery);
     }

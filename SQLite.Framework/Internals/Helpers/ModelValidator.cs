@@ -166,7 +166,6 @@ internal static class ModelValidator
     {
         Dictionary<string, PragmaTableInfo> byName = dbColumns.ToDictionary(c => c.Name, StringComparer.OrdinalIgnoreCase);
         HashSet<string> computedNames = mapping.ComputedColumns.Select(c => c.Column.Name).ToHashSet(StringComparer.OrdinalIgnoreCase);
-        HashSet<string>? generatedColumnNames = null;
 
         List<TableColumn> modelKey = mapping.Columns.Where(c => c.IsPrimaryKey).OrderBy(c => c.PrimaryKeyOrder).ToList();
         Dictionary<string, int> modelKeyRank = new(StringComparer.OrdinalIgnoreCase);
@@ -179,20 +178,22 @@ internal static class ModelValidator
 
         foreach (TableColumn column in mapping.Columns)
         {
-            if (computedNames.Contains(column.Name))
-            {
-                generatedColumnNames ??= ReadAllColumnNames(database, table);
-                if (!generatedColumnNames.Contains(column.Name))
-                {
-                    issues.Add($"Column '{table}'.'{column.Name}' is missing in the database.");
-                }
-
-                continue;
-            }
-
             if (!byName.TryGetValue(column.Name, out PragmaTableInfo? dbColumn))
             {
                 issues.Add($"Column '{table}'.'{column.Name}' is missing in the database.");
+                continue;
+            }
+
+            string expectedCollation = column.CollationName ?? "BINARY";
+            if (raw.sqlite3_table_column_metadata(database.GetActiveHandle(), "main", table, dbColumn.Name,
+                    out _, out string actualCollation, out _, out _, out _) == raw.SQLITE_OK
+                && !CollationSql.NamesEqual(actualCollation, expectedCollation))
+            {
+                issues.Add($"Column '{table}'.'{column.Name}' has collation '{actualCollation}' but the model expects '{expectedCollation}'.");
+            }
+
+            if (computedNames.Contains(column.Name))
+            {
                 continue;
             }
 
@@ -326,15 +327,6 @@ internal static class ModelValidator
         }
 
         return expected;
-    }
-
-    [UnconditionalSuppressMessage("AOT", "IL2026", Justification = "Querying built-in dictionary rows keeps their public members reachable.")]
-    [UnconditionalSuppressMessage("AOT", "IL3050", Justification = "Querying built-in dictionary rows keeps their public members reachable.")]
-    private static HashSet<string> ReadAllColumnNames(SQLiteDatabase database, string table)
-    {
-        return database.Query<Dictionary<string, object?>>($"PRAGMA table_xinfo('{table.Replace("'", "''")}')")
-            .Select(row => (string)row["name"]!)
-            .ToHashSet(StringComparer.OrdinalIgnoreCase);
     }
 
     [UnconditionalSuppressMessage("AOT", "IL2026", Justification = "Querying built-in dictionary rows keeps their public members reachable.")]

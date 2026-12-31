@@ -518,12 +518,12 @@ public sealed partial class SQLiteMigrationRunner
             .Select(v => v.Column)
             .ToHashSet(StringComparer.OrdinalIgnoreCase);
 
-        List<(string Name, SQLiteColumnType Type, bool IsNullable, string? DefaultSql)> missing = [];
+        List<(string Name, SQLiteColumnType Type, bool IsNullable, string? DefaultSql, string? CollationName)> missing = [];
         foreach (TableColumn column in mapping.Columns)
         {
             if (!liveColumns.Contains(column.Name) && !computed.Contains(column.Name))
             {
-                missing.Add((column.Name, column.ColumnType, column.IsNullable, column.DefaultSql));
+                missing.Add((column.Name, column.ColumnType, column.IsNullable, column.DefaultSql, column.CollationName));
             }
         }
 
@@ -531,7 +531,7 @@ public sealed partial class SQLiteMigrationRunner
         {
             if (!liveColumns.Contains(shadow.Name))
             {
-                missing.Add((shadow.Name, shadow.Type, shadow.IsNullable, shadow.DefaultSql));
+                missing.Add((shadow.Name, shadow.Type, shadow.IsNullable, shadow.DefaultSql, null));
             }
         }
 
@@ -543,7 +543,7 @@ public sealed partial class SQLiteMigrationRunner
         bool hasRows = Database.ExecuteScalar<long>($"SELECT COUNT(*) FROM \"main\".{IdentifierGuard.Quote(mapping.TableName)}") > 0;
 
         int count = 0;
-        foreach ((string name, SQLiteColumnType type, bool isNullable, string? defaultSql) in missing)
+        foreach ((string name, SQLiteColumnType type, bool isNullable, string? defaultSql, string? collationName) in missing)
         {
             if (!isNullable && defaultSql == null && hasRows && !setColumns.Contains(name))
             {
@@ -552,10 +552,10 @@ public sealed partial class SQLiteMigrationRunner
                     "Give it a default in OnModelCreating, set a value with TableChanged(s => s.Set(...)) or make it nullable.");
             }
 
+            string sql = $"ALTER TABLE \"main\".{IdentifierGuard.Quote(mapping.TableName)} ADD COLUMN {IdentifierGuard.Quote(name)} {type.ToString().ToUpperInvariant()}{CollationSql.Clause(collationName)}";
             if (defaultSql != null && defaultSql.TrimStart().StartsWith('('))
             {
-                count += Database.Execute(
-                    $"ALTER TABLE \"main\".{IdentifierGuard.Quote(mapping.TableName)} ADD COLUMN {IdentifierGuard.Quote(name)} {type.ToString().ToUpperInvariant()}");
+                count += Database.Execute(sql);
                 if (hasRows)
                 {
                     count += Database.Execute(
@@ -565,7 +565,6 @@ public sealed partial class SQLiteMigrationRunner
                 continue;
             }
 
-            string sql = $"ALTER TABLE \"main\".{IdentifierGuard.Quote(mapping.TableName)} ADD COLUMN {IdentifierGuard.Quote(name)} {type.ToString().ToUpperInvariant()}";
             if (defaultSql != null)
             {
                 sql += !isNullable ? $" NOT NULL DEFAULT {defaultSql}" : $" DEFAULT {defaultSql}";

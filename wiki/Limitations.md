@@ -26,7 +26,7 @@ var big = await db.Table<Price>().Select(p => p.Amount).FirstAsync();
 
 ## Strings
 
-Ordering and comparison use byte value, so `"B"` sorts before `"a"` where .NET's culture-aware comparer would not. Case-insensitive comparisons (`OrdinalIgnoreCase`) fold only ASCII.
+Ordering and comparison use byte value by default, so `"B"` sorts before `"a"` where .NET's culture-aware comparer would not. Case-insensitive comparisons (`OrdinalIgnoreCase`) fold only ASCII. SQLite `LIKE` ignores collations. This affects the default translations of `Contains`, `StartsWith` and `EndsWith`.
 
 ```csharp
 var ordered = await db.Table<Tag>().OrderBy(t => t.Name).Select(t => t.Name).ToListAsync();
