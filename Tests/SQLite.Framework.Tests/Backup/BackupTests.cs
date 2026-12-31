@@ -9,6 +9,40 @@ namespace SQLite.Framework.Tests;
 
 public class BackupTests
 {
+    [Theory]
+    [InlineData(false)]
+    [InlineData(true)]
+    public async Task BackupBetweenFilesInTheSameDirectoryCopiesTheTable(bool useAsync)
+    {
+        DirectoryInfo directory = Directory.CreateTempSubdirectory();
+        try
+        {
+            using TestDatabase source = new(builder => builder.DatabasePath = Path.Combine(directory.FullName, "source.db"));
+            string path = Path.Combine(directory.FullName, "backup.db");
+            source.Execute("CREATE TABLE sample (id INTEGER)");
+            source.Execute("INSERT INTO sample VALUES (42)");
+
+            using (SQLiteDatabase destination = new(new SQLiteOptionsBuilder(path).Build()))
+            {
+                if (useAsync)
+                {
+                    await source.BackupToAsync(destination, ct: TestContext.Current.CancellationToken);
+                }
+                else
+                {
+                    source.BackupTo(destination);
+                }
+            }
+
+            using SQLiteDatabase reopened = new(new SQLiteOptionsBuilder(path).Build());
+            Assert.Equal(42, reopened.ExecuteScalar<int>("SELECT id FROM sample"));
+        }
+        finally
+        {
+            directory.Delete(recursive: true);
+        }
+    }
+
     [Fact]
     public void BackupTo_Database_CopiesAllRows()
     {

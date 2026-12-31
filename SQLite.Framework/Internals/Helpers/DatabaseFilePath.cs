@@ -40,7 +40,7 @@ internal static class DatabaseFilePath
 
     private static string ResolveDirectory(string directory)
     {
-        if (!Directory.Exists(directory))
+        if (directory.Length == Path.GetPathRoot(directory.AsSpan()).Length || !Directory.Exists(directory))
         {
             return directory;
         }
