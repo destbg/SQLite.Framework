@@ -1,4 +1,5 @@
 using System.Collections;
+using System.Diagnostics.CodeAnalysis;
 using System.Linq.Expressions;
 using System.Reflection;
 using SQLite.Framework.Enums;
@@ -219,7 +220,9 @@ public class CoverageCompletionTests
         return (bool)compiled.Call(new SQLiteQueryContext())!;
     }
 
-    private static MethodInfo FindContainsDefinition(Type declaringType, Type sourceType)
+    private static MethodInfo FindContainsDefinition(
+        [DynamicallyAccessedMembers(DynamicallyAccessedMemberTypes.PublicMethods)] Type declaringType,
+        Type sourceType)
     {
         return declaringType.GetMethods()
             .Where(method => method.Name == nameof(Enumerable.Contains)

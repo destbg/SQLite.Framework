@@ -88,6 +88,7 @@ Column-level configuration:
 
 * `HasColumnName(b => b.Title, "title")` sets the column name, same as `[Column]`.
 * `HasColumnType(b => b.Price, SQLiteColumnType.Real)` overrides the storage type.
+* `HasCollation(b => b.Title, SQLiteCollation.NoCase)` or `HasCollation(b => b.Title, "NOACCENT")` sets the column default. Use `SQLiteCollation.Inherit` to clear an attribute setting.
 * `IsRequired(b => b.Title)` makes the column NOT NULL, same as `[Required]`. Pass `required: false` to allow NULL.
 * `AutoIncrement(b => b.Id)` marks an auto-incrementing primary key, same as `[AutoIncrement]`.
 * `Ignore(b => b.Scratch)` drops the property from the model, same as `[NotMapped]`.
@@ -107,9 +108,11 @@ Column-level configuration:
 
 For columns set this way, `Add` and `AddRange` omit the column from the INSERT when its CLR value equals `default(T)`. Same behavior as `[DefaultValue]` (see [Defining Models](Defining%20Models)).
 
-`Index(column, name, unique, filter, collation, collations, direction, directions)` adds an index. Pass a single property for a single-column index, an anonymous object (`b => new { b.A, b.B }`) for a composite index or any expression for an expression index. When `filter` is set, the result is a partial index (a `WHERE` clause on the index itself). Composite indexes cannot have a partial filter.
+`Index` adds an index. Pass a single property for a single-column index, an anonymous object (`b => new { b.A, b.B }`) for a composite index or any expression for an expression index. When `filter` is set, the result is a partial index (a `WHERE` clause on the index itself). Composite indexes cannot have a partial filter.
 
 Use `collation` to apply one of the built-in collations (`NoCase`, `Rtrim`, `Binary`) to every column of the index. The default `SQLiteCollation.Inherit` emits no clause. For per-column collations on a composite index, pass `collations` as an array of the same length as the column list.
+
+Use `collationName` for a registered collation or `collationNames` for one name per column. A query can use the index when its [collation](SQLite%20Functions#collations) matches.
 
 ```csharp
 .Index(b => b.Email, unique: true, collation: SQLiteCollation.NoCase)

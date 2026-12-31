@@ -273,6 +273,7 @@ internal static class CommonHelpers
         sb.Append(IdentifierGuard.Quote(column.Name));
         sb.Append(' ');
         sb.Append(columnType);
+        sb.Append(CollationSql.Clause(column.CollationName));
         if (nullability.Length > 0)
         {
             sb.Append(' ');
@@ -321,21 +322,6 @@ internal static class CommonHelpers
             SQLiteIndexDirection.Ascending => " ASC",
             SQLiteIndexDirection.Descending => " DESC",
             _ => throw new ArgumentOutOfRangeException(nameof(direction), direction, null),
-        };
-    }
-
-    /// <summary>
-    /// Renders a column's collation as the SQL clause to append after the column name.
-    /// </summary>
-    public static string Clause(SQLiteCollation collation)
-    {
-        return collation switch
-        {
-            SQLiteCollation.Inherit => string.Empty,
-            SQLiteCollation.Binary => " COLLATE BINARY",
-            SQLiteCollation.NoCase => " COLLATE NOCASE",
-            SQLiteCollation.Rtrim => " COLLATE RTRIM",
-            _ => throw new ArgumentOutOfRangeException(nameof(collation), collation, null),
         };
     }
 

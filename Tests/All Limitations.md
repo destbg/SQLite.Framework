@@ -41,7 +41,8 @@ Where query behavior differs from LINQ-to-Objects. This is the complete list, ke
 ## Strings
 
 - `Length` counts code points and `PadLeft`/`PadRight` measure the target width the same way.
-- Ordering and comparison use byte value (`BINARY`), so `"B"` sorts before `"a"`.
+- Ordering and comparison use byte value (`BINARY`) by default, so `"B"` sorts before `"a"`.
+- SQLite `LIKE` ignores collations. This affects the default translations of `Contains`, `StartsWith` and `EndsWith`.
 - `Substring`, `Remove`, `Insert`, `IndexOf` and `LastIndexOf` clamp out-of-range arguments instead of throwing. `Remove` with a negative count removes nothing and returns the original string. `Substring` with a negative length does not throw. It follows SQLite's `SUBSTR`, where a negative length reads that many characters ending before the start position.
 - `PadLeft` and `PadRight` with a negative total width return the original string instead of throwing, since a negative width is never wider than the value.
 - `Contains`, `StartsWith` and `EndsWith` with a case-sensitive culture-aware `StringComparison` (`InvariantCulture` or `CurrentCulture`) compare byte for byte and do not apply Unicode normalization, so a value written with a combining accent (`e` followed by U+0301) and the same value written with a precomposed character (U+00E9) do not match where .NET's `InvariantCulture` treats them as equal.

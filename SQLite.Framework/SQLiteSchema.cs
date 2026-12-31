@@ -1068,7 +1068,7 @@ public class SQLiteSchema
 
         string computedSql =
             $"ALTER TABLE \"main\".\"{mapping.TableName}\" ADD COLUMN {IdentifierGuard.Quote(column.Name)} " +
-            $"{column.ColumnType.ToString().ToUpperInvariant()} GENERATED ALWAYS AS ({computed.ExpressionSql}) VIRTUAL";
+            $"{column.ColumnType.ToString().ToUpperInvariant()}{CollationSql.Clause(column.CollationName)} GENERATED ALWAYS AS ({computed.ExpressionSql}) VIRTUAL";
         return Database.CreateCommand(computedSql, []).ExecuteNonQuery();
     }
 
@@ -1177,6 +1177,11 @@ public class SQLiteSchema
         if (mapping.Columns.Any(c => c.HasDatabaseDefault))
         {
             return "a column default value";
+        }
+
+        if (mapping.Columns.Any(c => c.CollationName != null))
+        {
+            return "a column collation";
         }
 
         if (mapping.WithoutRowId)

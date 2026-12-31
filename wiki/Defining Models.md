@@ -87,6 +87,12 @@ using System.ComponentModel.DataAnnotations.Schema;
 public string DisplayLabel => $"{Title} (${Price})";
 ```
 
+## Column collations
+
+Use `[Collation(SQLiteCollation.NoCase)]` to ignore ASCII case in comparisons and sorting. You can also use a name such as `[Collation("NOACCENT")]`. Register custom collations on each connection in `OnDatabaseConnecting` with `raw.sqlite3_create_collation`.
+
+An index inherits its column's collation. Use `[Indexed(CollationName = "NOACCENT")]` to set a custom collation on just the index.
+
 ## Indexes
 
 Use `[Indexed]` to create an index on a column when `CreateTable` runs.

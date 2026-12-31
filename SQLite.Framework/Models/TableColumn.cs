@@ -25,6 +25,7 @@ public class TableColumn
         IdentifierGuard.EnsureNoQuote(Name, "Column");
         PropertyType = type;
         Indices = property.GetCustomAttributes<IndexedAttribute>().ToArray();
+        CollationName = property.GetCustomAttribute<CollationAttribute>()?.Name;
         IsPrimaryKey = keyProperty != null || isFtsRowId;
         IsAutoIncrement = property.GetCustomAttribute<AutoIncrementAttribute>() != null;
         IsFtsRowId = isFtsRowId;
@@ -71,6 +72,11 @@ public class TableColumn
     /// The indices associated with the column, if any.
     /// </summary>
     public IReadOnlyList<IndexedAttribute> Indices { get; }
+
+    /// <summary>
+    /// The default collation name or null when the column has no COLLATE clause.
+    /// </summary>
+    public string? CollationName { get; internal set; }
 
     /// <summary>
     /// The type of the property in the class.

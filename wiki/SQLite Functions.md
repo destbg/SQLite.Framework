@@ -11,6 +11,7 @@ The class also holds the FTS5 helpers (`Match`, `Rank`, `Snippet`, `Highlight`).
 | `Random()` | `RANDOM()` |
 | `RandomBlob(n)` | `RANDOMBLOB(n)` |
 | `Glob(pattern, value)` | `value GLOB pattern` |
+| `Collate(value, collation)` | `value COLLATE name` |
 | `UnixEpoch()` | `unixepoch()` |
 | `UnixEpoch(when)` | `unixepoch(when)` |
 | `Printf(format, args)` | `printf(format, ...)` |
@@ -36,6 +37,16 @@ The class also holds the FTS5 helpers (`Match`, `Rank`, `Snippet`, `Highlight`).
 | `Total(g.Select(x => x.Col))` | `total(col)` (aggregate, returns `REAL`, `0.0` for empty input) |
 | `Changes()` | `changes()` |
 | `TotalChanges()` | `total_changes()` |
+
+## Collations
+
+`Collate` overrides the column default for a comparison or sort. Pass a built-in value such as `SQLiteCollation.Binary` or the name of a [registered collation](Defining%20Models#column-collations).
+
+```csharp
+var books = await db.Table<Book>()
+    .Where(b => SQLiteFunctions.Collate(b.Title, "NOACCENT") == title)
+    .ToListAsync();
+```
 
 ## Random and random blob
 

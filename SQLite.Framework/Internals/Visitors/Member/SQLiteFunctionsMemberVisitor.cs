@@ -391,8 +391,16 @@ internal static class SQLiteFunctionsMemberVisitor
     private static SQLiteExpression HandleFunctionsCollate(SQLVisitor visitor, MethodCallExpression node)
     {
         ResolvedModel value = visitor.ResolveExpression(node.Arguments[0]);
-        SQLiteCollation collation = (SQLiteCollation)visitor.ResolveExpression(node.Arguments[1]).Constant!;
-        string clause = CommonHelpers.Clause(collation);
+        ResolvedModel collation = visitor.ResolveExpression(node.Arguments[1]);
+        if (!collation.IsConstant)
+        {
+            throw new NotSupportedException("Collate needs a constant collation or a local variable. A row cannot supply the collation.");
+        }
+
+        string? name = node.Arguments[1].Type == typeof(string)
+            ? CollationSql.ValidateName((string)collation.Constant!)
+            : CollationSql.GetName((SQLiteCollation)collation.Constant!);
+        string clause = CollationSql.Clause(name);
         if (clause.Length == 0)
         {
             return value.SQLiteExpression!;

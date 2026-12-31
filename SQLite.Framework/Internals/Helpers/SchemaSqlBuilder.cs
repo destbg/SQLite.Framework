@@ -75,6 +75,7 @@ internal static class SchemaSqlBuilder
                 sb.Append(IdentifierGuard.Quote(col.Name));
                 sb.Append(' ');
                 sb.Append(col.ColumnType.ToString().ToUpperInvariant());
+                sb.Append(CollationSql.Clause(col.CollationName));
                 sb.Append(" GENERATED ALWAYS AS (");
                 sb.Append(cc.ExpressionSql);
                 sb.Append(") ");
@@ -180,7 +181,7 @@ internal static class SchemaSqlBuilder
                 Column: col.Name,
                 Order: idx.Order,
                 IsUnique: idx.IsUnique,
-                Collation: idx.Collation,
+                Collation: CollationSql.GetName(idx.Collation, idx.CollationName),
                 Direction: idx.Direction)))
             .GroupBy(x => x.Name, StringComparer.OrdinalIgnoreCase);
 
@@ -189,7 +190,7 @@ internal static class SchemaSqlBuilder
             var ordered = group.OrderBy(x => x.Order).ToArray();
             Add(group.Key,
                 ordered.Select(x => (x.Column,
-                    IdentifierGuard.Quote(x.Column) + CommonHelpers.Clause(x.Collation) + CommonHelpers.Clause(x.Direction))),
+                    IdentifierGuard.Quote(x.Column) + CollationSql.Clause(x.Collation) + CommonHelpers.Clause(x.Direction))),
                 group.Any(x => x.IsUnique),
                 where: null);
         }
@@ -198,7 +199,7 @@ internal static class SchemaSqlBuilder
         {
             Add(index.Name,
                 index.Columns.Select((c, i) => (c,
-                    (index.Expressions[i] ? c : IdentifierGuard.Quote(c)) + CommonHelpers.Clause(index.Collations[i]) + CommonHelpers.Clause(index.Directions[i]))),
+                    (index.Expressions[i] ? c : IdentifierGuard.Quote(c)) + CollationSql.Clause(index.CollationNames[i]) + CommonHelpers.Clause(index.Directions[i]))),
                 index.Unique,
                 index.FilterSql);
         }
