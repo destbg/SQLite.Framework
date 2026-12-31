@@ -1,4 +1,3 @@
-#if !SQLITECIPHER
 using System.Linq;
 using System.ComponentModel.DataAnnotations;
 using SQLite.Framework;
@@ -54,4 +53,3 @@ public class JsonbConverterSetExpressionOverloadParityTests
         Assert.Equal(("3", "C"), (actual.Street, actual.City));
     }
 }
-#endif

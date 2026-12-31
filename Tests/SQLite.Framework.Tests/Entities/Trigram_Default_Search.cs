@@ -3,8 +3,6 @@ using SQLite.Framework.Enums;
 
 namespace SQLite.Framework.Tests.Entities;
 
-#if !SQLITECIPHER
-
 [FullTextSearch(ContentMode = FtsContentMode.Internal)]
 [TrigramTokenizer]
 public class Trigram_Default_Search
@@ -15,4 +13,3 @@ public class Trigram_Default_Search
     [FullTextIndexed]
     public required string Body { get; set; }
 }
-#endif

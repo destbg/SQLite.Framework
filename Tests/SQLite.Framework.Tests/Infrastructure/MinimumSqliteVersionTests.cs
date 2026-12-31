@@ -1,4 +1,4 @@
-#if !SQLITE_FRAMEWORK_BUNDLED && !SQLITECIPHER && !NO_SQLITEPCL_RAW_BATTERIES
+#if !SQLITE_FRAMEWORK_BUNDLED && !NO_SQLITEPCL_RAW_BATTERIES
 using SQLite.Framework.Enums;
 using SQLite.Framework.Extensions;
 using SQLite.Framework.Tests.Entities;
@@ -82,7 +82,6 @@ public class MinimumSqliteVersionTests
         Assert.Contains("3.38", ex.Message);
     }
 
-#if !SQLITECIPHER
     [Fact]
     public void LowFloor_BlocksUnhex()
     {
@@ -112,7 +111,6 @@ public class MinimumSqliteVersionTests
         Assert.Contains("Timediff", ex.Message);
         Assert.Contains("3.43", ex.Message);
     }
-#endif
 
     [Fact]
     public void LowFloor_BlocksVacuumInto()
@@ -182,7 +180,7 @@ public class MinimumSqliteVersionTests
         Assert.Empty(db.Table<Book>().ToList());
     }
 
-#if !SQLITECIPHER && !SQLITE_FRAMEWORK_OS_BUNDLED_SQLITE
+#if !SQLITE_FRAMEWORK_OS_BUNDLED_SQLITE
     [Fact]
     public void Open_WhenLoadedVersionBelowFloor_Throws()
     {

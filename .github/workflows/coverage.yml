@@ -40,7 +40,6 @@ jobs:
         project:
           - SQLite.Framework.Tests
           - SQLite.Framework.Tests.Bundled
-          - SQLite.Framework.Tests.Cipher
           - SQLite.Framework.Tests.Base
           - SQLite.Framework.Tests.SourceGenerator
           - SQLite.Framework.Tests.DependencyInjection
@@ -100,7 +99,6 @@ jobs:
         project:
           - SQLite.Framework.Tests
           - SQLite.Framework.Tests.Bundled
-          - SQLite.Framework.Tests.Cipher
           - SQLite.Framework.Tests.Base
           - SQLite.Framework.Tests.NoOp
           - SQLite.Framework.Tests.SourceGenerator
@@ -165,7 +163,7 @@ jobs:
           from pathlib import Path
           from Tests.test_report import compute_stats, parse_cobertura
           reports = list(Path("coverage-reports").glob("**/coverage.cobertura.xml"))
-          assert len(reports) == 8, f"Expected 8 coverage reports, found {len(reports)}"
+          assert len(reports) == 7, f"Expected 7 coverage reports, found {len(reports)}"
           stats = compute_stats([parse_cobertura(path) for path in reports])
           assert stats.lines_valid > 0 and stats.branches_valid > 0, "Coverage report is empty"
           assert stats.lines_covered == stats.lines_valid, f"Line coverage: {stats.lines_covered}/{stats.lines_valid}"

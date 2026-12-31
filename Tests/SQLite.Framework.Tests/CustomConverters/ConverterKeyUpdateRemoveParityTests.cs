@@ -1,4 +1,3 @@
-#if !SQLITECIPHER
 using System.Collections.Generic;
 using System.Linq;
 using System.ComponentModel.DataAnnotations;
@@ -55,4 +54,3 @@ public class ConverterKeyUpdateRemoveParityTests
         Assert.Equal(0, remaining);
     }
 }
-#endif

@@ -58,7 +58,6 @@ public class NestedJsonConverterTests
         Assert.True(options.TypeConverters.ContainsKey(typeof(Address)));
     }
 
-#if !SQLITECIPHER
     [Fact]
     public void AddJsonbContext_RegistersEverythingAsJsonb()
     {
@@ -75,7 +74,6 @@ public class NestedJsonConverterTests
         Assert.Equal("jsonb({0})", address.ParameterSqlExpression);
         Assert.Equal("json({0})", address.ColumnSqlExpression);
     }
-#endif
 
     [Fact]
     public void Projection_OfNestedType_DeserializesWithoutExplicitConverter()

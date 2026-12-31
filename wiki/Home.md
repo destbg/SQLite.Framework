@@ -24,12 +24,11 @@ var affordable = await books.Where(b => b.Price < 30).ToListAsync();
 |---|---|
 | `SQLite.Framework` | Default. Uses the OS-provided SQLite on desktop and iOS and bundles its own on Android, which has no app-usable system SQLite. |
 | `SQLite.Framework.Bundled` | Ships its own SQLite binary, independent of the OS-provided SQLite. |
-| `SQLite.Framework.Cipher` | Uses SQLCipher for encrypted databases. Call `UseEncryptionKey` on the options builder to enable encryption. |
-| `SQLite.Framework.Base` | No SQLite provider included. You supply your own SQLitePCLRaw provider and call `SQLitePCL.Batteries_V2.Init()` before creating a database. |
+| `SQLite.Framework.Base` | Supply and initialize your own SQLitePCLRaw provider. See [Encryption with SQLCipher](Platform%20Support#encryption). |
 | `SQLite.Framework.DependencyInjection` | `AddSQLiteDatabase` helpers that register a `SQLiteDatabase` (or a subclass) into an `IServiceCollection` for `Microsoft.Extensions.DependencyInjection`. |
 | `SQLite.Framework.SourceGenerator` | Build-time source generator that writes materializers for entities, `Select` projections and projected JSON collections. Recommended for Native AOT builds, where it removes the reflection-driven materializer path. |
 
-All SQLite-provider packages (`Framework`, `Bundled`, `Cipher`, `Base`) expose the same API and assembly name, so you can swap between them without changing any code. The other packages layer optional features on top.
+The first three packages share the same API and assembly name. Choose one for your app. The other packages layer optional features on top.
 
 ## Features
 

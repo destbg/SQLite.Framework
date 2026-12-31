@@ -13,9 +13,6 @@ public class BackupOntoSameFileTests
         main.Execute("CREATE TABLE \"H20AsyncSelfCopy\" (\"Id\" INTEGER PRIMARY KEY, \"Value\" INTEGER NOT NULL)");
 
         SQLiteOptionsBuilder builder = new(main.Options.DatabasePath);
-#if SQLITECIPHER
-        builder.UseEncryptionKey("test-key");
-#endif
         using SQLiteDatabase second = new(builder.Build());
 
         InvalidOperationException exception = Assert.Throws<InvalidOperationException>(() => main.BackupTo(second));
@@ -29,9 +26,6 @@ public class BackupOntoSameFileTests
         main.Execute("CREATE TABLE \"H20AsyncSelfCopy\" (\"Id\" INTEGER PRIMARY KEY, \"Value\" INTEGER NOT NULL)");
 
         SQLiteOptionsBuilder builder = new(main.Options.DatabasePath);
-#if SQLITECIPHER
-        builder.UseEncryptionKey("test-key");
-#endif
         using SQLiteDatabase second = new(builder.Build());
 
         InvalidOperationException exception = await Assert.ThrowsAsync<InvalidOperationException>(() => main.BackupToAsync(second));
@@ -63,9 +57,6 @@ public class BackupOntoSameFileTests
         try
         {
             SQLiteOptionsBuilder builder = new(path);
-#if SQLITECIPHER
-            builder.UseEncryptionKey("test-key");
-#endif
             using SQLiteDatabase second = new(builder.Build());
             main.BackupTo(second);
 

@@ -24,7 +24,6 @@ The floor only exists on the packages where the version varies:
 | `SQLite.Framework` | The OS on desktop and iOS, bundled on Android | Declare one |
 | `SQLite.Framework.Base` | You, through your own SQLitePCLRaw provider | Declare one |
 | `SQLite.Framework.Bundled` | The package itself | Known version, so the enum only has `Unspecified` |
-| `SQLite.Framework.Cipher` | The package itself, through SQLCipher | Known version, so the enum only has `Unspecified` |
 
 ## How to choose
 
@@ -94,7 +93,7 @@ When the server OS is not under your control, `SQLite.Framework.Bundled` is a be
 
 ### One package per platform
 
-The provider packages (`SQLite.Framework`, `Bundled`, `Cipher`, `Base`) share the same assembly name and API, so your class libraries do not lock the choice in. Only the package referenced by the root project, the app you actually ship, decides which SQLite loads. A shared library can reference `SQLite.Framework` while the desktop head references `SQLite.Framework.Bundled`. NuGet replaces the provider in every referenced project with the root's choice.
+The provider packages (`SQLite.Framework`, `Bundled` and `Base`) share the same assembly name and API, so your class libraries do not lock the choice in. Only the package referenced by the root project, the app you actually ship, decides which SQLite loads. A shared library can reference `SQLite.Framework` while the desktop head references `SQLite.Framework.Bundled`. NuGet replaces the provider in every referenced project with the root's choice.
 
 ## What each floor enables
 

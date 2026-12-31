@@ -1,4 +1,3 @@
-#if !SQLITECIPHER
 using System.ComponentModel.DataAnnotations;
 using SQLite.Framework;
 using SQLite.Framework.Attributes;
@@ -93,4 +92,3 @@ public class MigrateReconvertTests
         Assert.Contains("BLOB", sql);
     }
 }
-#endif

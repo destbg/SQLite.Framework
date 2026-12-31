@@ -44,9 +44,6 @@ public class BackupErrorMessageTests
         try
         {
             SQLiteOptionsBuilder setupBuilder = new(path);
-#if SQLITECIPHER
-            setupBuilder.UseEncryptionKey("test-key");
-#endif
             using (SQLiteDatabase setup = new(setupBuilder.Build()))
             {
                 setup.Execute("PRAGMA page_size = 8192");

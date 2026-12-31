@@ -31,7 +31,7 @@ Errors from the engine surface as `SQLiteException` (namespace `SQLite.Framework
 
 A `DllNotFoundException` naming `sqlite3` on the first database operation means the native SQLite library could not be loaded. On Linux this usually strikes even though SQLite looks installed. The .NET loader wants the unversioned `libsqlite3.so`, which on Debian and Ubuntu ships in `libsqlite3-dev`, not in the runtime package. See [Platform Support](Platform%20Support) for the package name per distribution or switch to `SQLite.Framework.Bundled`, which carries its own binary.
 
-A related startup error saying that a SQLitePCLRaw provider was not set means you are on the `SQLite.Framework.Base` package, which leaves initialization to you. Call `SQLitePCL.Batteries_V2.Init()` once before creating a database.
+A related startup error saying that a SQLitePCLRaw provider was not set means you are on the `SQLite.Framework.Base` package, which leaves initialization to you. Initialize it once before you create a database. Use `SQLitePCL.Batteries_V2.Init()` for a bundle or `SQLitePCL.raw.SetProvider` for a standalone provider. See [Encryption with SQLCipher](Platform%20Support#encryption).
 
 ## "no such function", "no such table"
 

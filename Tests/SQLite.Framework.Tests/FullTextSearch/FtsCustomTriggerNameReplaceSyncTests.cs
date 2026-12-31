@@ -68,9 +68,6 @@ public class FtsCustomTriggerNameReplaceSyncTests
     private static SQLiteDatabase Open(string path)
     {
         SQLiteOptionsBuilder builder = new(path);
-#if SQLITECIPHER
-        builder.UseEncryptionKey("test-key");
-#endif
         builder.UseSchema(database => new H21jNamedTriggerSchema(database));
         return new SQLiteDatabase(builder.Build());
     }

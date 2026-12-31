@@ -16,7 +16,7 @@ When you have a .NET type that does not map to a simple SQLite column, you can s
 
 `SQLiteJsonbConverter<T>` stores the value in a BLOB column using SQLite's built-in `jsonb()` and `json()` functions. JSONB is more compact than text and lets SQLite parse it without scanning for quotes or escape sequences, which can make JSON function calls faster.
 
-> **Platform compatibility.** JSONB needs SQLite 3.45 or newer, which most stock mobile OS builds do not ship yet, so use `SQLite.Framework.Bundled` or `SQLite.Framework.Cipher` to get `SQLiteJsonbConverter<T>` on any device or fall back to `SQLiteJsonConverter<T>` (TEXT) on the default package.
+> **Platform compatibility.** JSONB needs SQLite 3.45 or newer. Use `SQLite.Framework.Bundled` to ship a recent version. With `SQLite.Framework.Base`, check the SQLite version your provider loads. For older versions use `SQLiteJsonConverter<T>` (TEXT).
 
 Both converters take a `JsonTypeInfo<T>` from a source-generated `JsonSerializerContext`, which keeps them compatible with Native AOT and trimming.
 

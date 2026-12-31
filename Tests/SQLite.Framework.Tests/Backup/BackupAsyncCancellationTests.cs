@@ -37,9 +37,6 @@ public class BackupAsyncCancellationTests
             destination.Execute("CREATE TABLE \"H20AsyncCancelDest\" (\"Id\" INTEGER PRIMARY KEY)");
 
             SQLiteOptionsBuilder writerBuilder = new(destination.Options.DatabasePath);
-#if SQLITECIPHER
-            writerBuilder.UseEncryptionKey("test-key");
-#endif
             using SQLiteDatabase writer = new(writerBuilder.Build());
             writer.Execute("PRAGMA busy_timeout = 0");
             SQLiteTransaction held = writer.BeginTransaction();
@@ -72,9 +69,6 @@ public class BackupAsyncCancellationTests
         destination.Execute("CREATE TABLE \"H20AsyncCancelDest\" (\"Id\" INTEGER PRIMARY KEY)");
 
         SQLiteOptionsBuilder writerBuilder = new(destination.Options.DatabasePath);
-#if SQLITECIPHER
-        writerBuilder.UseEncryptionKey("test-key");
-#endif
         using SQLiteDatabase writer = new(writerBuilder.Build());
         writer.Execute("PRAGMA busy_timeout = 0");
         SQLiteTransaction held = writer.BeginTransaction();
@@ -118,18 +112,12 @@ public class BackupAsyncCancellationTests
         string destinationPath = $"{nameof(BackupToAsyncToPathHonorsCancellationWhileDestinationBusy)}_{Guid.NewGuid():N}.db3";
         SQLiteOptionsBuilder destinationBuilder = new(destinationPath);
         destinationBuilder.UseWalMode();
-#if SQLITECIPHER
-        destinationBuilder.UseEncryptionKey("test-key");
-#endif
         using (SQLiteDatabase destination = new(destinationBuilder.Build()))
         {
             destination.Schema.CreateTable<H20AsyncBusyRow>();
         }
 
         SQLiteOptionsBuilder writerBuilder = new(destinationPath);
-#if SQLITECIPHER
-        writerBuilder.UseEncryptionKey("test-key");
-#endif
         using SQLiteDatabase writer = new(writerBuilder.Build());
         writer.Execute("PRAGMA busy_timeout = 0");
         SQLiteTransaction held = writer.BeginTransaction();
@@ -175,18 +163,12 @@ public class BackupAsyncCancellationTests
         string destinationPath = $"{nameof(BackupToAsyncToPathWaitsWhileDestinationBusy)}_{Guid.NewGuid():N}.db3";
         SQLiteOptionsBuilder destinationBuilder = new(destinationPath);
         destinationBuilder.UseWalMode();
-#if SQLITECIPHER
-        destinationBuilder.UseEncryptionKey("test-key");
-#endif
         using (SQLiteDatabase destination = new(destinationBuilder.Build()))
         {
             destination.Schema.CreateTable<H20AsyncBusyRow>();
         }
 
         SQLiteOptionsBuilder writerBuilder = new(destinationPath);
-#if SQLITECIPHER
-        writerBuilder.UseEncryptionKey("test-key");
-#endif
         using SQLiteDatabase writer = new(writerBuilder.Build());
         writer.Execute("PRAGMA busy_timeout = 0");
         SQLiteTransaction held = writer.BeginTransaction();

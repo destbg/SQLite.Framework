@@ -1,5 +1,5 @@
 using System.Reflection;
-#if !SQLITE_FRAMEWORK_BUNDLED && !SQLITECIPHER && !NO_SQLITEPCL_RAW_BATTERIES
+#if !SQLITE_FRAMEWORK_BUNDLED && !NO_SQLITEPCL_RAW_BATTERIES
 using SQLite.Framework.Enums;
 #endif
 using SQLite.Framework.Extensions;
@@ -230,7 +230,6 @@ public class GroupConcatTests
         Assert.Equal(expected, actual);
     }
 
-#if !SQLITECIPHER
     [Fact]
     public void StringJoin_SubqueryWithOrderBy_EmitsOrderByInsideGroupConcat()
     {
@@ -281,9 +280,7 @@ public class GroupConcatTests
         Assert.Single(command.Parameters);
         Assert.Equal(", ", command.Parameters[0].Value);
     }
-#endif
 
-#if !SQLITECIPHER
     [Fact]
     public void StringJoin_SubqueryWithOrderBy_ReturnsOrderedConcat()
     {
@@ -328,9 +325,8 @@ public class GroupConcatTests
 
         Assert.Equal("Alpha, Beta, Gamma", result);
     }
-#endif
 
-#if !SQLITE_FRAMEWORK_BUNDLED && !SQLITECIPHER && !NO_SQLITEPCL_RAW_BATTERIES
+#if !SQLITE_FRAMEWORK_BUNDLED && !NO_SQLITEPCL_RAW_BATTERIES
     [Fact]
     public void StringJoin_OrderBy_RequiresMinimumVersion3_44()
     {

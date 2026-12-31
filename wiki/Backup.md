@@ -19,7 +19,7 @@ using SQLiteDatabase destination = new(new SQLiteOptionsBuilder("backup.db").Bui
 await source.BackupToAsync(destination);
 ```
 
-This overload leaves the destination open after the backup, so you can keep using the copy.
+This overload leaves the destination open after the backup, so you can keep using the copy. For an [encrypted backup](Platform%20Support#encryption), pass a destination that sets its own key. The path overload creates a plain `SQLiteDatabase`.
 
 ## In-memory and file copies
 

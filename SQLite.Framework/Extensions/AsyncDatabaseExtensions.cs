@@ -246,12 +246,7 @@ public static class AsyncDatabaseExtensions
 
         return AsyncRunner.Run(async () =>
         {
-            SQLiteOptionsBuilder destBuilder = new(destinationPath);
-            if (!string.IsNullOrEmpty(database.Options.EncryptionKey))
-            {
-                destBuilder.UseEncryptionKey(database.Options.EncryptionKey);
-            }
-            using SQLiteDatabase destination = new(destBuilder.Build());
+            using SQLiteDatabase destination = new(new SQLiteOptionsBuilder(destinationPath).Build());
             using IDisposable _ = await database.LockAsync(ct);
             using IDisposable __ = await destination.LockAsync(ct);
             await database.RunBackupAsync(destination, "main", "main", ct);
@@ -302,12 +297,12 @@ public static class AsyncDatabaseExtensions
     /// <summary>
     /// Attaches another SQLite file to this connection.
     /// </summary>
-    public static Task AttachDatabaseAsync(this SQLiteDatabase database, string path, string schemaName, string? encryptionKey = null, CancellationToken ct = default)
+    public static Task AttachDatabaseAsync(this SQLiteDatabase database, string path, string schemaName, CancellationToken ct = default)
     {
         return AsyncRunner.Run(async () =>
         {
             using IDisposable _ = await database.LockAsync(ct);
-            database.AttachDatabase(path, schemaName, encryptionKey);
+            database.AttachDatabase(path, schemaName);
         }, ct);
     }
 

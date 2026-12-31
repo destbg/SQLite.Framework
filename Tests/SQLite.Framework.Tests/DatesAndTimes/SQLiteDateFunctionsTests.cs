@@ -229,7 +229,6 @@ public class SQLiteDateFunctionsTests
         Assert.Equal("00:00:00", result);
     }
 
-#if !SQLITECIPHER
     [Fact]
     public void Timediff_ReturnsDifferenceString()
     {
@@ -243,7 +242,6 @@ public class SQLiteDateFunctionsTests
 
         Assert.Contains("+0000-00-07", diff);
     }
-#endif
 
     [Fact]
     public void Date_OutsideQuery_Throws()
@@ -284,12 +282,10 @@ public class SQLiteDateFunctionsTests
         Assert.Throws<InvalidOperationException>(() => SQLiteDateFunctions.Strftime("%Y", 2460476.5));
     }
 
-#if !SQLITECIPHER
     [Fact]
     public void Timediff_OutsideQuery_Throws()
     {
         Assert.Throws<InvalidOperationException>(() => SQLiteDateFunctions.Timediff("a", "b"));
         Assert.Throws<InvalidOperationException>(() => SQLiteDateFunctions.Timediff(2460476.5, 2460475.5));
     }
-#endif
 }

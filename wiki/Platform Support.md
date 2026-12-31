@@ -13,7 +13,7 @@ With the default `SQLite.Framework` package the provider is picked once, when th
 | iOS and Mac Catalyst | The system `libsqlite3`, tied to the OS version |
 | Android | Bundled, the package ships its own SQLite |
 
-`SQLite.Framework.Bundled` and `SQLite.Framework.Cipher` ship their own SQLite on every platform. `SQLite.Framework.Base` loads whatever SQLitePCLRaw provider you initialize yourself with `SQLitePCL.Batteries_V2.Init()` before creating a database.
+`SQLite.Framework.Bundled` ships SQLite on every supported platform. With `SQLite.Framework.Base`, initialize your SQLitePCLRaw provider once before creating a database. Call `SQLitePCL.Batteries_V2.Init()` for a bundle or `SQLitePCL.raw.SetProvider` for a standalone provider.
 
 ## Windows
 
@@ -89,12 +89,69 @@ ASP.NET works with the default package, see the minimal API sample in [Samples](
 
 ## Encryption
 
-`SQLite.Framework.Cipher` swaps the native library for SQLCipher. Set the key on the options builder and the framework applies it with `PRAGMA key` when the connection opens:
+Use `SQLite.Framework.Base` with a SQLCipher provider and a native SQLCipher library. If you used the old Cipher package, remove it first. Keep the same database path, passphrase and file settings when you open an existing encrypted file.
 
-```csharp
-SQLiteOptions options = new SQLiteOptionsBuilder("secure.db")
-    .UseEncryptionKey(key)
-    .Build();
+For a desktop app, install these packages in the app project.
+
+```bash
+dotnet add package SQLite.Framework.Base
+dotnet add package SQLitePCLRaw.provider.sqlcipher
 ```
 
-`UseEncryptionKey` only has an effect on the Cipher package. One trade-off to know about is that SQLCipher's bundled SQLite does not include JSONB, so the JSONB APIs are unavailable there, see [JSON and JSONB](JSON%20and%20JSONB).
+The provider loads a native library named `sqlcipher`. Ship it with your app or install it on the target system. Use a [community build](https://github.com/sqlcipher/sqlcipher#compiling) or follow the [SQLCipher for .NET setup](https://www.zetetic.net/sqlcipher/sqlcipher-for-dotnet/) for your platform. [SQLCipher 4.21.0](https://github.com/sqlcipher/sqlcipher/releases/tag/v4.21.0) fixes a false corruption error after a schema rollback.
+
+Register the provider once at startup. Override `OnDatabaseConnecting` to set the key on each new connection.
+
+```csharp
+using System;
+using System.Text;
+using SQLite.Framework;
+using SQLite.Framework.Extensions;
+using SQLitePCL;
+
+raw.SetProvider(new SQLite3Provider_sqlcipher());
+
+string passphrase = Environment.GetEnvironmentVariable("APP_DB_PASSPHRASE")
+    ?? throw new InvalidOperationException("Missing database passphrase.");
+
+using EncryptedDatabase db = new("secure.db", passphrase);
+await db.ExecuteAsync("CREATE TABLE IF NOT EXISTS Notes (Id INTEGER PRIMARY KEY, Body TEXT)", []);
+
+public sealed class EncryptedDatabase : SQLiteDatabase
+{
+    private readonly string passphrase;
+
+    public EncryptedDatabase(string path, string passphrase)
+        : base(new SQLiteOptionsBuilder(path).Build())
+    {
+        ArgumentException.ThrowIfNullOrEmpty(passphrase);
+        this.passphrase = passphrase;
+    }
+
+    protected override void OnDatabaseConnecting()
+    {
+        if (raw.sqlite3_key(Handle!, Encoding.UTF8.GetBytes(passphrase)) != raw.SQLITE_OK)
+        {
+            throw new InvalidOperationException("Could not set the database key.");
+        }
+
+        if (raw.sqlite3_exec(Handle!, "SELECT count(*) FROM sqlite_master") != raw.SQLITE_OK)
+        {
+            throw new InvalidOperationException("Could not read the encrypted database.");
+        }
+    }
+}
+```
+
+The [native key API](https://www.zetetic.net/sqlcipher/sqlcipher-api/#setting-the-key) keeps the passphrase out of SQL and command logs. SQLCipher checks the key when it first reads a page. Reading the schema makes a wrong key fail as soon as the connection opens.
+
+If the file uses a custom page size or compatibility mode, apply the same [SQLCipher settings](https://www.zetetic.net/sqlcipher/sqlcipher-api/) after `sqlite3_key` and before the schema read.
+
+When you [attach another database](Attached%20Databases), the framework uses its path. It does not run the other database's `OnDatabaseConnecting` override on the main connection.
+
+For an encrypted [backup](Backup), pass another `EncryptedDatabase` to `BackupTo`. The path overload creates a plain `SQLiteDatabase` and skips your override.
+
+```csharp
+using EncryptedDatabase backup = new("backup.db", passphrase);
+await db.BackupToAsync(backup);
+```

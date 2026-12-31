@@ -39,7 +39,7 @@ public class AttachedDatabaseSchemaScopeTests
             }
 
             using TestDatabase main = new();
-            main.AttachDatabase(auxPath, "h21laux", AuxEncryptionKey);
+            main.AttachDatabase(auxPath, "h21laux");
 
             InvalidOperationException exception = Assert.Throws<InvalidOperationException>(
                 () => main.Schema.RenameColumn<H21lVaultAlt>("Name", "Label"));
@@ -69,7 +69,7 @@ public class AttachedDatabaseSchemaScopeTests
             }
 
             using TestDatabase main = new();
-            main.AttachDatabase(auxPath, "h21laux", AuxEncryptionKey);
+            main.AttachDatabase(auxPath, "h21laux");
 
             InvalidOperationException exception = Assert.Throws<InvalidOperationException>(
                 () => main.Schema.DropColumn<H21lVaultAlt>("Name"));
@@ -111,7 +111,7 @@ public class AttachedDatabaseSchemaScopeTests
             }
 
             using TestDatabase main = new();
-            main.AttachDatabase(auxPath, "h21laux", AuxEncryptionKey);
+            main.AttachDatabase(auxPath, "h21laux");
 
             Assert.False(main.Schema.TableExists<H21lVault>());
             main.Schema.DropTable<H21lVault>();
@@ -138,7 +138,7 @@ public class AttachedDatabaseSchemaScopeTests
             }
 
             using TestDatabase main = new();
-            main.AttachDatabase(auxPath, "h21laux", AuxEncryptionKey);
+            main.AttachDatabase(auxPath, "h21laux");
             main.Schema.DropTable<H21lVault>();
 
             List<string> expected = Vaults().OrderBy(v => v.Id).Select(v => v.Name).ToList();
@@ -164,7 +164,7 @@ public class AttachedDatabaseSchemaScopeTests
             }
 
             using TestDatabase main = new();
-            main.AttachDatabase(auxPath, "h21laux", AuxEncryptionKey);
+            main.AttachDatabase(auxPath, "h21laux");
 
             Assert.False(main.Schema.TableExists<H21lVault>());
             Assert.False(main.Schema.ColumnExists<H21lVault>("Name"));
@@ -187,7 +187,7 @@ public class AttachedDatabaseSchemaScopeTests
             }
 
             using TestDatabase main = new();
-            main.AttachDatabase(auxPath, "h21laux", AuxEncryptionKey);
+            main.AttachDatabase(auxPath, "h21laux");
 
             IReadOnlyList<SchemaColumnInfo> columns = main.Schema.ListColumns<H21lVault>();
 
@@ -211,7 +211,7 @@ public class AttachedDatabaseSchemaScopeTests
             }
 
             using TestDatabase main = new();
-            main.AttachDatabase(auxPath, "h21laux", AuxEncryptionKey);
+            main.AttachDatabase(auxPath, "h21laux");
 
             InvalidOperationException exception = Assert.Throws<InvalidOperationException>(
                 () => main.Schema.AddColumn<H21lVaultAlt>("Extra"));
@@ -242,7 +242,7 @@ public class AttachedDatabaseSchemaScopeTests
             }
 
             using TestDatabase main = new();
-            main.AttachDatabase(auxPath, "h21laux", AuxEncryptionKey);
+            main.AttachDatabase(auxPath, "h21laux");
 
             Assert.False(main.Schema.IndexExists("idxH21lVaultName"));
             main.Schema.DropIndex("idxH21lVaultName");
@@ -255,13 +255,6 @@ public class AttachedDatabaseSchemaScopeTests
             Cleanup(auxPath);
         }
     }
-
-    private static string? AuxEncryptionKey =>
-#if SQLITECIPHER
-        "test-key";
-#else
-        null;
-#endif
 
     private static List<H21lVault> Vaults()
     {
@@ -280,9 +273,6 @@ public class AttachedDatabaseSchemaScopeTests
     private static SQLiteDatabase OpenAux(string path)
     {
         SQLiteOptionsBuilder builder = new(path);
-#if SQLITECIPHER
-        builder.UseEncryptionKey("test-key");
-#endif
         return new SQLiteDatabase(builder.Build());
     }
 

@@ -3,7 +3,7 @@ using SQLite.Framework.Tests.Helpers;
 
 namespace SQLite.Framework.Tests;
 
-#if !SQLITE_FRAMEWORK_BUNDLED && !SQLITECIPHER && !NO_SQLITEPCL_RAW_BATTERIES
+#if !SQLITE_FRAMEWORK_BUNDLED && !NO_SQLITEPCL_RAW_BATTERIES
 file sealed class WinClauseRow
 {
     [Key]

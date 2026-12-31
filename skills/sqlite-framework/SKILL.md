@@ -1,6 +1,6 @@
 ---
 name: sqlite-framework
-description: Write and troubleshoot C# data access with SQLite.Framework, including provider selection, models, LINQ queries, writes, migrations, dependency injection, and Native AOT materializers. Use when a project references SQLite.Framework or its Base, Bundled, Cipher, DependencyInjection, or SourceGenerator packages.
+description: Write and troubleshoot C# data access with SQLite.Framework, including provider selection, models, LINQ queries, writes, migrations, dependency injection and Native AOT materializers. Use when a project references SQLite.Framework or its Base, Bundled, DependencyInjection or SourceGenerator packages.
 license: MIT
 ---
 
@@ -10,14 +10,13 @@ Use the APIs available in the installed package version. SQLite.Framework has an
 
 ## Choose packages
 
-Use exactly one runtime provider package; they expose the same `SQLite.Framework` assembly:
+Choose one provider package. They share the `SQLite.Framework` assembly.
 
-- `SQLite.Framework`: OS SQLite on desktop and iOS; bundled SQLite on Android.
-- `SQLite.Framework.Bundled`: bundled SQLite on every supported platform.
-- `SQLite.Framework.Cipher`: SQLCipher; configure `UseEncryptionKey` before opening the database.
-- `SQLite.Framework.Base`: supply and initialize a SQLitePCLRaw provider before opening a database.
+- `SQLite.Framework` uses OS SQLite on desktop and iOS. It bundles SQLite on Android.
+- `SQLite.Framework.Bundled` ships SQLite on every supported platform.
+- `SQLite.Framework.Base` requires you to initialize a SQLitePCLRaw provider. For SQLCipher, supply the native library and set the key with `raw.sqlite3_key` in `OnDatabaseConnecting`. See [Encryption](https://sqlite-framework.net/Docs/Platform-Support#encryption).
 
-Add `SQLite.Framework.DependencyInjection` for service registration and `SQLite.Framework.SourceGenerator` for generated materializers. Keep the SQLite.Framework package versions aligned. On the default and Base providers, declare the supported SQLite floor with `UseMinimumSqliteVersion`; Bundled and Cipher do not expose the same version enum values. An API being available at compile time does not guarantee the loaded SQLite supports it.
+Add `SQLite.Framework.DependencyInjection` for service registration and `SQLite.Framework.SourceGenerator` for generated materializers. Keep the SQLite.Framework package versions aligned. On the default and Base providers, declare the supported SQLite floor with `UseMinimumSqliteVersion`. Bundled has a fixed SQLite version. An API being available at compile time does not guarantee the loaded SQLite supports it.
 
 ## Models, schema, and queries
 

@@ -1747,38 +1747,6 @@ public class InternalHelpersDirectTests
     }
 
     [Fact]
-    public void SQLiteDatabase_BackupTo_PathWithEncryptionKey_OpensEncryptedDestination()
-    {
-        string sourcePath = $"BackupSrc_{Guid.NewGuid():N}.db3";
-        string destPath = $"BackupDest_{Guid.NewGuid():N}.db3";
-
-        try
-        {
-            SQLiteOptionsBuilder srcBuilder = new(sourcePath);
-            srcBuilder.UseEncryptionKey("test-key");
-            using (SQLiteDatabase db = new(srcBuilder.Build()))
-            {
-                db.Table<Book>().Schema.CreateTable();
-                db.Table<Book>().Add(new Book { Id = 1, Title = "a", AuthorId = 1, Price = 1 });
-                db.BackupTo(destPath);
-            }
-
-            Assert.True(File.Exists(destPath));
-        }
-        finally
-        {
-            foreach (string path in new[] { sourcePath, destPath })
-            {
-                for (int i = 0; i < 10 && File.Exists(path); i++)
-                {
-                    try { File.Delete(path); break; }
-                    catch (IOException) { Thread.Sleep(50); }
-                }
-            }
-        }
-    }
-
-    [Fact]
     public void SQLVisitor_ConvertMemberExpression_UnhandledType_ReturnsSqlExpression()
     {
         using TestDatabase db = new();
@@ -2229,7 +2197,6 @@ public class InternalHelpersDirectTests
         Assert.Equal(0d, method.Invoke(null, [""]));
     }
 
-#if !SQLITECIPHER
     [Fact]
     public void BareSqlTranslator_ConverterReadsDisabled_EmitsTheRawColumnForSQLiteColumnOf()
     {
@@ -2252,7 +2219,6 @@ public class InternalHelpersDirectTests
         Assert.Equal("json(\"Data\")", wrapped);
         Assert.Equal("\"Data\"", raw);
     }
-#endif
 
     [Fact]
     public void SetOperationAlignment_SingleNamedMember_ThrowsOnlyForByNameMaterialization()

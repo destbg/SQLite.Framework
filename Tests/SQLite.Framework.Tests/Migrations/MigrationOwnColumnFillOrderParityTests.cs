@@ -23,7 +23,6 @@ public class MigOrdOwnFillSeedRow
     public int Val { get; set; }
 }
 
-#if !SQLITECIPHER
 [Table("migord_OwnFillJson")]
 public class MigOrdOwnFillJsonRow
 {
@@ -32,7 +31,6 @@ public class MigOrdOwnFillJsonRow
 
     public Address Data { get; set; } = new();
 }
-#endif
 
 public class MigrationOwnColumnFillOrderParityTests
 {
@@ -98,7 +96,6 @@ public class MigrationOwnColumnFillOrderParityTests
         Assert.Equal(stepwiseVals, collapsedVals);
     }
 
-#if !SQLITECIPHER
     [Fact]
     public void RawWriteBeforeAReconvertMatchesStepwise()
     {
@@ -133,5 +130,4 @@ public class MigrationOwnColumnFillOrderParityTests
         Assert.Equal("blob", stepwiseType);
         Assert.Equal(stepwiseType, collapsedType);
     }
-#endif
 }

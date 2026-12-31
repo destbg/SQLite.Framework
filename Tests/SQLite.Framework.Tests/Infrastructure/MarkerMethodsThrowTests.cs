@@ -54,10 +54,8 @@ public class MarkerMethodsThrowTests
         Assert.Throws<InvalidOperationException>(() => SQLiteJsonFunctions.ArrayLength("[]"));
         Assert.Throws<InvalidOperationException>(() => SQLiteJsonFunctions.ArrayLength("[]", "$"));
         Assert.Throws<InvalidOperationException>(() => SQLiteJsonFunctions.Minify("{}"));
-#if !SQLITECIPHER
         Assert.Throws<InvalidOperationException>(() => SQLiteJsonFunctions.ToJsonb("{}"));
         Assert.Throws<InvalidOperationException>(() => SQLiteJsonFunctions.ExtractJsonb<int>([], "$"));
-#endif
     }
 
     [Fact]

@@ -335,7 +335,6 @@ public class FullTextSearchTokenizerTests
         Assert.Equal("CREATE VIRTUAL TABLE \"ColumnAlias_Search\" USING fts5(\"body_text\", tokenize='unicode61 remove_diacritics 2')", sql);
     }
 
-#if !SQLITECIPHER
     [Fact]
     public void Trigram_CaseSensitive_RendersOnlyCaseSensitiveFlag()
     {
@@ -357,5 +356,4 @@ public class FullTextSearchTokenizerTests
             """CREATE VIRTUAL TABLE "Trigram_RemoveDiacritics_Search" USING fts5("Body", tokenize='trigram remove_diacritics 1')""",
             ReadSchema(db, "Trigram_RemoveDiacritics_Search"));
     }
-#endif
 }

@@ -40,7 +40,7 @@ public class ValidateModelAttachedTableScopeTests
             }
 
             using TestDatabase main = new();
-            main.AttachDatabase(auxPath, "h22baux2", AuxEncryptionKey);
+            main.AttachDatabase(auxPath, "h22baux2");
 
             Assert.False(main.Schema.TableExists<H22bAuxPlain>());
             Assert.False(main.Schema.TableExists<H22bAuxKeyed>());
@@ -58,13 +58,6 @@ public class ValidateModelAttachedTableScopeTests
         }
     }
 
-    private static string? AuxEncryptionKey =>
-#if SQLITECIPHER
-        "test-key";
-#else
-        null;
-#endif
-
     private static string AuxPath()
     {
         return Path.Combine(Path.GetTempPath(), $"h22baux2_{Guid.NewGuid():N}.db3");
@@ -73,9 +66,6 @@ public class ValidateModelAttachedTableScopeTests
     private static SQLiteDatabase OpenAux(string path)
     {
         SQLiteOptionsBuilder builder = new(path);
-#if SQLITECIPHER
-        builder.UseEncryptionKey("test-key");
-#endif
         return new SQLiteDatabase(builder.Build());
     }
 

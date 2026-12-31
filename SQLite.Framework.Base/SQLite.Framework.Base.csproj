@@ -18,7 +18,7 @@
         <AssemblyName>SQLite.Framework</AssemblyName>
         <PackageId>SQLite.Framework.Base</PackageId>
         <AssemblyTitle>SQLite package that supports IQueryable (no bundle)</AssemblyTitle>
-        <Description>SQLite.Framework without a bundled SQLite provider. Use this when you want to supply your own SQLitePCLRaw provider. You are responsible for calling Batteries_V2.Init() before creating a database.</Description>
+        <Description>SQLite.Framework without a bundled SQLite provider. Use this when you want to supply your own SQLitePCLRaw provider. Initialize the provider before creating a database.</Description>
         <Authors>Nikolay Kostadinov</Authors>
         <PackageReadmeFile>README.md</PackageReadmeFile>
         <PackageLicenseExpression>MIT</PackageLicenseExpression>
@@ -53,7 +53,6 @@
         <InternalsVisibleTo Include="SQLite.Framework.Tests" />
         <InternalsVisibleTo Include="SQLite.Framework.Tests.Base" />
         <InternalsVisibleTo Include="SQLite.Framework.Tests.Bundled" />
-        <InternalsVisibleTo Include="SQLite.Framework.Tests.Cipher" />
         <InternalsVisibleTo Include="SQLite.Framework.Tests.SourceGenerator" />
     </ItemGroup>
 

@@ -17,7 +17,7 @@ public class AttachedDatabaseTypedQueryTests
         try
         {
             SeedAux(auxPath, new Book { Id = 2, Title = "aux-book", AuthorId = 2, Price = 2 });
-            main.AttachDatabase(auxPath, "aux", AuxKey);
+            main.AttachDatabase(auxPath, "aux");
 
             List<string> fromAux = main.Table<Book>("aux").Select(b => b.Title).ToList();
             List<string> fromMain = main.Table<Book>().Select(b => b.Title).ToList();
@@ -53,7 +53,7 @@ public class AttachedDatabaseTypedQueryTests
         try
         {
             SeedAux(auxPath, books);
-            main.AttachDatabase(auxPath, "aux", AuxKey);
+            main.AttachDatabase(auxPath, "aux");
 
             List<(string Name, string Title)> actual = (
                 from a in main.Table<Author>()
@@ -236,7 +236,7 @@ public class AttachedDatabaseTypedQueryTests
         try
         {
             SeedAux(auxPath, new Book { Id = 1, Title = "aux", AuthorId = 1, Price = 1 });
-            main.AttachDatabase(auxPath, "aux", AuxKey);
+            main.AttachDatabase(auxPath, "aux");
 
             List<string> actual = main.Table<Author>()
                 .Where(a => main.Table<Book>("aux").Any(b => b.AuthorId == a.Id))
@@ -267,7 +267,7 @@ public class AttachedDatabaseTypedQueryTests
         try
         {
             SeedAux(auxPath, new Book { Id = 1, Title = "aux", AuthorId = 1, Price = 1 });
-            main.AttachDatabase(auxPath, "aux", AuxKey);
+            main.AttachDatabase(auxPath, "aux");
 
             List<string> actual = main.Table<Author>()
                 .Where(a => main.Table<Book>("aux").Select(b => b.AuthorId).Contains(a.Id))
@@ -295,7 +295,7 @@ public class AttachedDatabaseTypedQueryTests
         try
         {
             SeedAux(auxPath, new Book { Id = 1, Title = "aux", AuthorId = 1, Price = 1 });
-            main.AttachDatabase(auxPath, "aux", AuxKey);
+            main.AttachDatabase(auxPath, "aux");
 
             List<string> actual = (
                 from a in main.Table<Author>()
@@ -323,8 +323,8 @@ public class AttachedDatabaseTypedQueryTests
         {
             SeedAux(path1, new Book { Id = 1, Title = "from-1", AuthorId = 1, Price = 1 });
             SeedAux(path2, new Book { Id = 1, Title = "from-2", AuthorId = 1, Price = 1 });
-            main.AttachDatabase(path1, "aux1", AuxKey);
-            main.AttachDatabase(path2, "aux2", AuxKey);
+            main.AttachDatabase(path1, "aux1");
+            main.AttachDatabase(path2, "aux2");
 
             List<string> actual = main.Table<Book>("aux1").Select(b => b.Title)
                 .Concat(main.Table<Book>("aux2").Select(b => b.Title))
@@ -412,16 +412,6 @@ public class AttachedDatabaseTypedQueryTests
     private static SQLiteDatabase OpenAux(string path)
     {
         SQLiteOptionsBuilder builder = new(path);
-#if SQLITECIPHER
-        builder.UseEncryptionKey("test-key");
-#endif
         return new SQLiteDatabase(builder.Build());
     }
-
-    private static string? AuxKey =>
-#if SQLITECIPHER
-        "test-key";
-#else
-        null;
-#endif
 }

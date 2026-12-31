@@ -129,9 +129,6 @@ public class MigrationSharedFileRunTests
     private static SQLiteDatabase OpenSecond(string path)
     {
         SQLiteOptionsBuilder builder = new(path) { IsWalMode = true };
-#if SQLITECIPHER
-        builder.UseEncryptionKey("test-key");
-#endif
 #if SQLITE_FRAMEWORK_SOURCE_GENERATOR
         builder.UseGeneratedMaterializers();
         builder.DisableReflectionFallback();

@@ -4,7 +4,7 @@ This page is for people who use an AI coding agent (Claude Code, Cursor, Copilot
 
 ## Packaged agent skill
 
-All six SQLite.Framework NuGet packages include an agent skill.
+All five SQLite.Framework NuGet packages include an agent skill.
 
 After restoring your project, locate the global package cache with:
 

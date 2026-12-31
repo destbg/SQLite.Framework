@@ -93,9 +93,6 @@ public class AttachedDatabaseFilterBehaviorTests
     private static SQLiteDatabase OpenAux(string path, Action<SQLiteOptionsBuilder>? configure = null)
     {
         SQLiteOptionsBuilder builder = new(path);
-#if SQLITECIPHER
-        builder.UseEncryptionKey("test-key");
-#endif
         configure?.Invoke(builder);
         return new SQLiteDatabase(builder.Build());
     }

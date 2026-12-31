@@ -1,4 +1,3 @@
-#if !SQLITECIPHER
 using System.Linq;
 using System.ComponentModel.DataAnnotations;
 using SQLite.Framework;
@@ -53,4 +52,3 @@ public class ConverterTriggerWriteParityTests
         Assert.Equal(("m", "n"), (copied.Street, copied.City));
     }
 }
-#endif

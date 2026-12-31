@@ -271,7 +271,7 @@ public class SQLiteDatabase : IQueryProvider, IDisposable
     /// Returns a read-only queryable wrapper for the table mapped to <typeparamref name="T" /> in an
     /// attached database. Reads emit the schema-qualified name <c>"schema"."Table"</c>, so you can
     /// query and join against an attached file with the typed LINQ surface. The table must already be
-    /// attached with <see cref="AttachDatabase(string, string, string)" />. The result is read-only
+    /// attached with <see cref="AttachDatabase(string, string)" />. The result is read-only
     /// because writes to attached tables are not supported through the typed API.
     /// </summary>
     /// <param name="schema">The name the database was attached with. Must be a plain identifier
@@ -391,19 +391,12 @@ public class SQLiteDatabase : IQueryProvider, IDisposable
     /// <summary>
     /// Opens a destination database at <paramref name="destinationPath" />, runs the backup and
     /// closes the destination for you. The destination file is overwritten if it already exists.
-    /// On SQLCipher builds, the destination uses the same encryption key as this database so the
-    /// backup file is encrypted the same way.
     /// </summary>
     public virtual void BackupTo(string destinationPath)
     {
         ArgumentException.ThrowIfNullOrEmpty(destinationPath);
 
-        SQLiteOptionsBuilder destBuilder = new(destinationPath);
-        if (!string.IsNullOrEmpty(Options.EncryptionKey))
-        {
-            destBuilder.UseEncryptionKey(Options.EncryptionKey);
-        }
-        using SQLiteDatabase destination = new(destBuilder.Build());
+        using SQLiteDatabase destination = new(new SQLiteOptionsBuilder(destinationPath).Build());
         BackupTo(destination);
     }
 
@@ -486,25 +479,12 @@ public class SQLiteDatabase : IQueryProvider, IDisposable
     /// <param name="path">Path to the database file to attach.</param>
     /// <param name="schemaName">The name to give the attached database. Must be a plain identifier
     /// (letters, digits and underscores).</param>
-    /// <param name="encryptionKey">SQLCipher encryption key for the attached file. Only used in the
-    /// SQLCipher build. Pass <see langword="null" /> to skip the key step. Pass an empty string when
-    /// the attached file is plain SQLite (not encrypted) and the main database is encrypted.</param>
-    public virtual void AttachDatabase(string path, string schemaName, string? encryptionKey = null)
+    public virtual void AttachDatabase(string path, string schemaName)
     {
         ArgumentException.ThrowIfNullOrEmpty(path);
         ValidateSchemaName(schemaName);
 
         string sql = $"ATTACH DATABASE '{path.Replace("'", "''")}' AS \"{schemaName}\"";
-#if SQLITECIPHER
-        if (encryptionKey != null)
-        {
-            CommonHelpers.EnsureNoNul(encryptionKey, "encryption key");
-            ExecuteSensitive(sql + $" KEY '{encryptionKey.Replace("'", "''")}'");
-            attachedSchemaCount++;
-            AttachGeneration++;
-            return;
-        }
-#endif
         Execute(sql);
         attachedSchemaCount++;
         AttachGeneration++;
@@ -514,8 +494,7 @@ public class SQLiteDatabase : IQueryProvider, IDisposable
     /// Attaches the file behind another <see cref="SQLiteDatabase" /> to this connection under the
     /// given schema name and remembers the link. After this call a typed query rooted on this
     /// database that joins or reads <paramref name="database" /><c>.Table&lt;T&gt;()</c> emits the
-    /// schema-qualified name <c>"schemaName"."Table"</c> for those tables. On the SQLCipher build the
-    /// attached file reuses the encryption key from <paramref name="database" />.
+    /// schema-qualified name <c>"schemaName"."Table"</c> for those tables.
     /// </summary>
     /// <param name="database">The database whose file is attached. Its
     /// <see cref="SQLiteOptions.DatabasePath" /> is used as the attach path. Keep this instance alive
@@ -534,11 +513,7 @@ public class SQLiteDatabase : IQueryProvider, IDisposable
                 "An in-memory database cannot be attached through its path, because every ATTACH of ':memory:' opens a new empty database. Use a file-backed database instead.");
         }
 
-        string? encryptionKey = null;
-#if SQLITECIPHER
-        encryptionKey = database.Options.EncryptionKey;
-#endif
-        AttachDatabase(database.Options.DatabasePath, schemaName, encryptionKey);
+        AttachDatabase(database.Options.DatabasePath, schemaName);
         attachedDatabases[database] = (schemaName, database.Options.DatabasePath);
     }
 
@@ -578,7 +553,7 @@ public class SQLiteDatabase : IQueryProvider, IDisposable
     /// <param name="writable">When <see langword="true" />, the stream can be written to. The
     /// underlying blob must not change size, see <see cref="SQLiteBlobStream" /> for details.</param>
     /// <param name="schema">The database schema name. Defaults to <c>main</c>. Use the name passed
-    /// to <see cref="AttachDatabase(string, string, string)" /> to target an attached database.</param>
+    /// to <see cref="AttachDatabase(string, string)" /> to target an attached database.</param>
     public virtual SQLiteBlobStream OpenBlobStream(string tableName, string columnName, long rowid, bool writable = false, string schema = "main")
     {
         return OpenBlobStreamWithLock(tableName, columnName, rowid, writable, schema, Lock());
@@ -1272,18 +1247,6 @@ public class SQLiteDatabase : IQueryProvider, IDisposable
         pendingForcedRollback = rollbackResult != raw.SQLITE_OK;
     }
 
-    internal void ExecuteSensitive(string sql)
-    {
-        OpenConnection();
-        using IDisposable _ = Lock();
-        sqlite3 handle = GetActiveHandle();
-        int result = raw.sqlite3_exec(handle, sql);
-        if (result != raw.SQLITE_OK)
-        {
-            throw new SQLiteException((SQLiteResult)result, raw.sqlite3_errmsg(handle).utf8_to_string(), null);
-        }
-    }
-
     internal void CompletePendingSavepointCleanup()
     {
         string? pending = pendingForcedSavepoint;
@@ -1549,16 +1512,6 @@ public class SQLiteDatabase : IQueryProvider, IDisposable
         }
 
         Handle = handle;
-
-#if SQLITECIPHER
-        if (!string.IsNullOrEmpty(Options.EncryptionKey))
-        {
-            CommonHelpers.EnsureNoNul(Options.EncryptionKey, "encryption key");
-            raw.sqlite3_prepare_v2(Handle, $"PRAGMA key = '{Options.EncryptionKey.Replace("'", "''")}'", out sqlite3_stmt keyStmt);
-            raw.sqlite3_step(keyStmt);
-            raw.sqlite3_finalize(keyStmt);
-        }
-#endif
 
         try
         {

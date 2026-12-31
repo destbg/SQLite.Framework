@@ -16,12 +16,11 @@ The framework keeps the generated SQL close to the shape of the LINQ query you w
 |---|---|
 | `SQLite.Framework` | Default. Uses the OS-provided SQLite on desktop and iOS, bundles its own on Android. |
 | `SQLite.Framework.Bundled` | Ships its own SQLite binary, independent of the OS version. |
-| `SQLite.Framework.Cipher` | SQLCipher for encrypted databases. |
-| `SQLite.Framework.Base` | No SQLite provider included. You bring your own. |
+| `SQLite.Framework.Base` | Supply your own SQLitePCLRaw provider, such as [SQLCipher](Platform%20Support#encryption). |
 | `SQLite.Framework.DependencyInjection` | `AddSQLiteDatabase` for `IServiceCollection`. |
 | `SQLite.Framework.SourceGenerator` | Build-time entity, projection and JSON collection materializers. Required for AOT. |
 
-The first four packages expose the same API and assembly name, so you can swap between them without changing your code. Make sure all installed packages have the same version.
+Choose one of the first three packages. They share the same API and assembly name. Make sure all installed packages have the same version.
 
 See [Getting Started](Getting%20Started) for installation and the first run.
 

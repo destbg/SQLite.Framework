@@ -61,7 +61,6 @@ public class JsonConverterTests
         Assert.Equal("Oak Ave", address.Street);
     }
 
-#if !SQLITECIPHER
     [Fact]
     public void JsonbConverter_ToDatabase_WithNull_ReturnsNull()
     {
@@ -97,7 +96,6 @@ public class JsonConverterTests
         Address address = Assert.IsType<Address>(result);
         Assert.Equal("Pine Rd", address.Street);
     }
-#endif
 
     [Fact]
     public void JsonConverter_RoundTrip()
@@ -202,7 +200,6 @@ public class JsonConverterTests
         Assert.Contains("sqlite", result.Tags.Values);
     }
 
-#if !SQLITECIPHER
     [Fact]
     public void JsonbConverter_RoundTrip()
     {
@@ -325,7 +322,6 @@ public class JsonConverterTests
         Assert.Equal("O'Brien & \"Co\"", result.Address.Street);
         Assert.Equal("New\nLine", result.Address.City);
     }
-#endif
 
     private static TestDatabase SetupJsonDatabase(Action<SQLiteOptionsBuilder>? configure = null, [CallerMemberName] string? methodName = null)
     {
@@ -352,7 +348,6 @@ public class JsonConverterTests
         return db;
     }
 
-#if !SQLITECIPHER
     private static TestDatabase SetupJsonbDatabase(Action<SQLiteOptionsBuilder>? configure = null, [CallerMemberName] string? methodName = null)
     {
         TestDatabase db = new(b =>
@@ -377,7 +372,6 @@ public class JsonConverterTests
         db.Table<TaggedEntity>().Schema.CreateTable();
         return db;
     }
-#endif
 }
 
 public class Address

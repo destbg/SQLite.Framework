@@ -23,9 +23,6 @@ public class ReturningUpsertFreshConnectionTests
         setup.Table<FreshUpsertRow>().Schema.CreateTable();
 
         SQLiteOptionsBuilder builder = new(setup.Options.DatabasePath);
-#if SQLITECIPHER
-        builder.UseEncryptionKey("test-key");
-#endif
         using SQLiteDatabase db = new(builder.Build());
         FreshUpsertRow? returned = db.Table<FreshUpsertRow>()
             .Returning()

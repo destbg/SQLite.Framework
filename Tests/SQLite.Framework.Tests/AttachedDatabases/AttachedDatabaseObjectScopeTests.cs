@@ -27,7 +27,7 @@ public class AttachedDatabaseObjectScopeTests
             }
 
             using TestDatabase main = new();
-            main.AttachDatabase(auxPath, "h22baux", AuxEncryptionKey);
+            main.AttachDatabase(auxPath, "h22baux");
 
             Assert.False(main.Schema.TableExists<H22bScopeVault>());
 
@@ -57,7 +57,7 @@ public class AttachedDatabaseObjectScopeTests
             }
 
             using TestDatabase main = new();
-            main.AttachDatabase(auxPath, "h22baux", AuxEncryptionKey);
+            main.AttachDatabase(auxPath, "h22baux");
 
             Assert.False(main.Schema.ViewExists("H22bScopeVaultNames"));
             main.Schema.DropView("H22bScopeVaultNames");
@@ -71,13 +71,6 @@ public class AttachedDatabaseObjectScopeTests
         }
     }
 
-    private static string? AuxEncryptionKey =>
-#if SQLITECIPHER
-        "test-key";
-#else
-        null;
-#endif
-
     private static string AuxPath()
     {
         return Path.Combine(Path.GetTempPath(), $"h22baux_{Guid.NewGuid():N}.db3");
@@ -86,9 +79,6 @@ public class AttachedDatabaseObjectScopeTests
     private static SQLiteDatabase OpenAux(string path)
     {
         SQLiteOptionsBuilder builder = new(path);
-#if SQLITECIPHER
-        builder.UseEncryptionKey("test-key");
-#endif
         return new SQLiteDatabase(builder.Build());
     }
 

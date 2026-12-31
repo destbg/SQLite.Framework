@@ -61,7 +61,7 @@ public class MigrationReconcileAttachedObjectScopeTests
             main.Schema.CreateTable<H26gArchive>();
             main.Schema.DropIndex("idx_H26gArchives_Name");
 
-            main.AttachDatabase(auxPath, "h26gauxa", AuxKey);
+            main.AttachDatabase(auxPath, "h26gauxa");
 
             main.Schema.Migrations()
                 .Version(1, m => m.TableChanged<H26gArchive>())
@@ -94,7 +94,7 @@ public class MigrationReconcileAttachedObjectScopeTests
             main.Schema.CreateTable<H26gArchiveSource>();
             main.Schema.DropTrigger("trgH26gArchiveSync");
 
-            main.AttachDatabase(auxPath, "h26gauxb", AuxKey);
+            main.AttachDatabase(auxPath, "h26gauxb");
 
             main.Schema.Migrations()
                 .Version(1, m => m.TableChanged<H26gArchiveSource>())
@@ -109,13 +109,6 @@ public class MigrationReconcileAttachedObjectScopeTests
         }
     }
 
-    private static string? AuxKey =>
-#if SQLITECIPHER
-        "test-key";
-#else
-        null;
-#endif
-
     private static string AuxPath()
     {
         return Path.Combine(Path.GetTempPath(), $"h26gaux_{Guid.NewGuid():N}.db3");
@@ -124,9 +117,6 @@ public class MigrationReconcileAttachedObjectScopeTests
     private static SQLiteDatabase OpenAux(string path)
     {
         SQLiteOptionsBuilder builder = new(path);
-#if SQLITECIPHER
-        builder.UseEncryptionKey("test-key");
-#endif
         return new SQLiteDatabase(builder.Build());
     }
 

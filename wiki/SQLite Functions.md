@@ -240,7 +240,7 @@ long sinceConnectionOpen = await db.Table<Book>().Select(b => SQLiteFunctions.To
 | `JulianDay()` | `julianday()` |
 | `JulianDay(when, modifiers)` | `julianday(when, modifiers)` |
 | `Strftime(format, when, modifiers)` | `strftime(format, when, modifiers)` |
-| `Timediff(when1, when2)` | `timediff(when1, when2)` (SQLite 3.43+, not available in SQLCipher) |
+| `Timediff(when1, when2)` | `timediff(when1, when2)` (SQLite 3.43+) |
 
 ```csharp
 string thisMonth = await db.Table<Book>()
