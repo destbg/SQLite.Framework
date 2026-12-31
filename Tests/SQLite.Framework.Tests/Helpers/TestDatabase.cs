@@ -42,9 +42,6 @@ public class TestDatabase : SQLiteDatabase
     {
         string initialPath = useFile ? FilePath(methodName) : ":memory:";
         SQLiteOptionsBuilder builder = new(initialPath);
-#if SQLITECIPHER
-        builder.UseEncryptionKey("test-key");
-#endif
 #if SQLITE_FRAMEWORK_SOURCE_GENERATOR
         builder.UseGeneratedMaterializers();
         builder.DisableReflectionFallback();

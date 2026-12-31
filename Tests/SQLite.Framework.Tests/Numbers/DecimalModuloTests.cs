@@ -30,7 +30,7 @@ public class DecimalModuloTests
         Assert.Equal(5.5 % 2.0, actual);
     }
 
-#if !SQLITE_FRAMEWORK_BUNDLED && !SQLITECIPHER && !NO_SQLITEPCL_RAW_BATTERIES
+#if !SQLITE_FRAMEWORK_BUNDLED && !NO_SQLITEPCL_RAW_BATTERIES
     [Fact]
     public void DoubleModuloWithMathFunctionFloorMatchesDotNet()
     {

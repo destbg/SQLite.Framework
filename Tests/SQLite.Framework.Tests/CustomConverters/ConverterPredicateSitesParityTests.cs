@@ -110,7 +110,6 @@ public class CwCompRow
     public bool IsFive { get; set; }
 }
 
-#if !SQLITECIPHER
 [Table("CwJsonbCfgRows")]
 public class CwJsonbCfgRow
 {
@@ -121,7 +120,6 @@ public class CwJsonbCfgRow
 
     public string Name { get; set; } = "";
 }
-#endif
 
 public class ConverterPredicateSitesParityTests
 {
@@ -256,7 +254,6 @@ public class ConverterPredicateSitesParityTests
         Assert.Equal(expected, actual);
     }
 
-#if !SQLITECIPHER
     [Fact]
     public void UpsertDoUpdateWhereJsonbEqualityUpdatesMatchingRow()
     {
@@ -279,5 +276,4 @@ public class ConverterPredicateSitesParityTests
 
         Assert.Equal(local[0].Name, db.Table<CwJsonbCfgRow>().Select(r => r.Name).Single());
     }
-#endif
 }

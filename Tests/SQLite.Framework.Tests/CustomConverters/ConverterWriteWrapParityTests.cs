@@ -85,7 +85,6 @@ public class ConverterWriteWrapParityTests
         Assert.Equal(-995, read.N);
     }
 
-#if !SQLITECIPHER
     [Fact]
     public void TriggerConstantWriteAppliesConverterWrap()
     {
@@ -104,5 +103,4 @@ public class ConverterWriteWrapParityTests
 
         Assert.Equal(5, read.N);
     }
-#endif
 }

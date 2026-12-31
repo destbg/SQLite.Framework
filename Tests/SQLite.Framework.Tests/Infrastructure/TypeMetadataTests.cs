@@ -112,7 +112,6 @@ public class TypeMetadataTests
         Assert.True(options.HasJsonConverter(typeof(Address)));
     }
 
-#if !SQLITECIPHER
     [Fact]
     public void HasJsonConverter_JsonbConverter_ReturnsTrue()
     {
@@ -121,7 +120,6 @@ public class TypeMetadataTests
 
         Assert.True(options.HasJsonConverter(typeof(Address)));
     }
-#endif
 
     [Fact]
     public void ResolveJsonTypeInfo_NullableType_StripsAndResolves()

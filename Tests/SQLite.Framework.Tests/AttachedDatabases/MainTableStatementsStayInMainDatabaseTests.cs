@@ -25,7 +25,7 @@ public class MainTableStatementsStayInMainDatabaseTests
             SeedAux(auxPath);
 
             using TestDatabase main = new();
-            main.AttachDatabase(auxPath, "h25kaux", AuxKey);
+            main.AttachDatabase(auxPath, "h25kaux");
 
             Record.Exception(() =>
             {
@@ -49,7 +49,7 @@ public class MainTableStatementsStayInMainDatabaseTests
             SeedAux(auxPath);
 
             using TestDatabase main = new();
-            main.AttachDatabase(auxPath, "h25kaux", AuxKey);
+            main.AttachDatabase(auxPath, "h25kaux");
 
             Record.Exception(() =>
             {
@@ -73,7 +73,7 @@ public class MainTableStatementsStayInMainDatabaseTests
             SeedAux(auxPath);
 
             using TestDatabase main = new();
-            main.AttachDatabase(auxPath, "h25kaux", AuxKey);
+            main.AttachDatabase(auxPath, "h25kaux");
 
             List<H25kLedger> actual = [];
             Record.Exception(() =>
@@ -98,7 +98,7 @@ public class MainTableStatementsStayInMainDatabaseTests
             SeedAux(auxPath);
 
             using TestDatabase main = new();
-            main.AttachDatabase(auxPath, "h25kaux", AuxKey);
+            main.AttachDatabase(auxPath, "h25kaux");
 
             Record.Exception(() =>
             {
@@ -139,18 +139,8 @@ public class MainTableStatementsStayInMainDatabaseTests
     private static SQLiteDatabase OpenAux(string path)
     {
         SQLiteOptionsBuilder builder = new(path);
-#if SQLITECIPHER
-        builder.UseEncryptionKey("test-key");
-#endif
         return new SQLiteDatabase(builder.Build());
     }
-
-    private static string? AuxKey =>
-#if SQLITECIPHER
-        "test-key";
-#else
-        null;
-#endif
 
     private static string AuxPath()
     {

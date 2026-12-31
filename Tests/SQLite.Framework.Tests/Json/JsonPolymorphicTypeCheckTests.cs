@@ -40,7 +40,6 @@ public class JsonPolymorphicTypeCheckTests
         Assert.Equal([0, 7], actual);
     }
 
-#if !SQLITECIPHER
     [Fact]
     public void Select_AsOperatorMemberAccess_Jsonb_ReadsMemberValue()
     {
@@ -52,7 +51,6 @@ public class JsonPolymorphicTypeCheckTests
 
         Assert.Equal([11], actual);
     }
-#endif
 
     [Fact]
     public void Select_AsOperatorMemberAccess_UnregisteredTarget_ReadsMemberValue()
@@ -292,7 +290,6 @@ public class JsonPolymorphicTypeCheckTests
             """, capture.Sql[^1]);
     }
 
-#if !SQLITECIPHER
     [Fact]
     public void Where_IsDerivedType_Jsonb_FiltersByDiscriminator()
     {
@@ -310,7 +307,6 @@ public class JsonPolymorphicTypeCheckTests
 
         Assert.Equal(expected, actual);
     }
-#endif
 
     [Fact]
     public void Where_IsIntDiscriminator_FiltersByNumber()

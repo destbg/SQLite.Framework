@@ -57,9 +57,6 @@ public class FtsSyncTriggerProbeStateTests
     private static SQLiteDatabase Open(string path)
     {
         SQLiteOptionsBuilder builder = new(path);
-#if SQLITECIPHER
-        builder.UseEncryptionKey("test-key");
-#endif
         return new SQLiteDatabase(builder.Build());
     }
 

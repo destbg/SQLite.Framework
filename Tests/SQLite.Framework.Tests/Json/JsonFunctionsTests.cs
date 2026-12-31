@@ -167,7 +167,6 @@ public class JsonFunctionsTests
         Assert.Equal("""{"name":"Alice"}""", result);
     }
 
-#if !SQLITECIPHER
     [Fact]
     public void ToJsonb_ConvertsToBlob()
     {
@@ -193,7 +192,6 @@ public class JsonFunctionsTests
 
         Assert.Equal(42, result);
     }
-#endif
 
     private static TestDatabase CreateListDb(Action<SQLiteOptionsBuilder>? configure = null, string? methodName = null)
     {

@@ -104,9 +104,7 @@ public static class SQLiteJsonFunctions
     /// <summary>
     /// Converts a JSON text value to a JSONB binary blob. Translates to <c>jsonb(json)</c>.
     /// </summary>
-#if SQLITECIPHER
-    [Obsolete("JSONB is not available in SQLCipher's bundled SQLite. Use SQLite.Framework or SQLite.Framework.Bundled if you need JSONB support.", error: true)]
-#elif SQLITE_FRAMEWORK_OS_BUNDLED_SQLITE
+#if SQLITE_FRAMEWORK_OS_BUNDLED_SQLITE
     [UnsupportedOSPlatform("ios")]
 #endif
     public static byte[] ToJsonb(string json)
@@ -117,9 +115,7 @@ public static class SQLiteJsonFunctions
     /// <summary>
     /// Extracts a value from a JSONB binary document at the given path. Translates to <c>jsonb_extract(json, path)</c>.
     /// </summary>
-#if SQLITECIPHER
-    [Obsolete("JSONB is not available in SQLCipher's bundled SQLite. Use SQLite.Framework or SQLite.Framework.Bundled if you need JSONB support.", error: true)]
-#elif SQLITE_FRAMEWORK_OS_BUNDLED_SQLITE
+#if SQLITE_FRAMEWORK_OS_BUNDLED_SQLITE
     [UnsupportedOSPlatform("ios")]
 #endif
     public static T ExtractJsonb<T>(byte[] json, string path)

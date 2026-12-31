@@ -266,7 +266,6 @@ public class FullTextSearchTests
         Assert.Equal(1, count);
     }
 
-#if !SQLITECIPHER
     [Fact]
     public void CreateTable_InternalContentTrigram_CreatesVirtualTable()
     {
@@ -276,7 +275,6 @@ public class FullTextSearchTests
         long count = db.ExecuteScalar<long>("SELECT COUNT(*) FROM sqlite_master WHERE type='table' AND name='ArticleSearchInternal'");
         Assert.Equal(1, count);
     }
-#endif
 
     [Fact]
     public void Match_StringQuery_ReturnsMatchingRows()
@@ -457,7 +455,6 @@ public class FullTextSearchTests
         Assert.Equal(sourceCount, ftsCount);
     }
 
-#if !SQLITECIPHER
     [Fact]
     public void Trigram_SubstringSearch_FindsRow()
     {
@@ -473,7 +470,6 @@ public class FullTextSearchTests
         Assert.Single(hits);
         Assert.Equal(1, hits[0].Id);
     }
-#endif
 
     [Fact]
     public void Join_WithSourceTable_ReturnsContent()

@@ -66,7 +66,6 @@ public class JsonPropertyNamePathParityTests
         Assert.Equal(expected, actual);
     }
 
-#if !SQLITECIPHER
     [Fact]
     public void JsonPropertyNameWithSingleQuote_ReadsCorrectValue()
     {
@@ -80,7 +79,6 @@ public class JsonPropertyNamePathParityTests
         List<int> actual = db.Table<QuotedNameRow>().Where(r => r.D.Field == "x").Select(r => r.Id).OrderBy(x => x).ToList();
         Assert.Equal(expected, actual);
     }
-#endif
 
     [Fact]
     public void NestedJsonPropertyNameWithDot_ReadsCorrectValue()

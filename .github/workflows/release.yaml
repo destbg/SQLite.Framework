@@ -59,10 +59,6 @@ jobs:
         run: dotnet pack -c Release /p:SQLiteFrameworkTesting=false "/p:Version=$TAG" "/p:PackageReleaseNotes=See https://github.com/destbg/SQLite.Framework/releases/tag/$TAG"
         working-directory: ./SQLite.Framework.Bundled
 
-      - name: Pack SQLite.Framework.Cipher
-        run: dotnet pack -c Release /p:SQLiteFrameworkTesting=false "/p:Version=$TAG" "/p:PackageReleaseNotes=See https://github.com/destbg/SQLite.Framework/releases/tag/$TAG"
-        working-directory: ./SQLite.Framework.Cipher
-
       - name: Pack SQLite.Framework.Base
         run: dotnet pack -c Release /p:SQLiteFrameworkTesting=false "/p:Version=$TAG" "/p:PackageReleaseNotes=See https://github.com/destbg/SQLite.Framework/releases/tag/$TAG"
         working-directory: ./SQLite.Framework.Base
@@ -82,7 +78,6 @@ jobs:
           path: |
             SQLite.Framework/bin/Release/*.nupkg
             SQLite.Framework.Bundled/bin/Release/*.nupkg
-            SQLite.Framework.Cipher/bin/Release/*.nupkg
             SQLite.Framework.Base/bin/Release/*.nupkg
             SQLite.Framework.DependencyInjection/bin/Release/*.nupkg
             SQLite.Framework.SourceGenerator/bin/Release/*.nupkg
@@ -95,7 +90,6 @@ jobs:
           gh release upload "$TAG" \
             "SQLite.Framework/bin/Release/SQLite.Framework.${TAG}.nupkg" \
             "SQLite.Framework.Bundled/bin/Release/SQLite.Framework.Bundled.${TAG}.nupkg" \
-            "SQLite.Framework.Cipher/bin/Release/SQLite.Framework.Cipher.${TAG}.nupkg" \
             "SQLite.Framework.Base/bin/Release/SQLite.Framework.Base.${TAG}.nupkg" \
             "SQLite.Framework.DependencyInjection/bin/Release/SQLite.Framework.DependencyInjection.${TAG}.nupkg" \
             "SQLite.Framework.SourceGenerator/bin/Release/SQLite.Framework.SourceGenerator.${TAG}.nupkg" \
@@ -114,7 +108,6 @@ jobs:
           for pkg in \
             "SQLite.Framework/bin/Release/SQLite.Framework.${TAG}.nupkg" \
             "SQLite.Framework.Bundled/bin/Release/SQLite.Framework.Bundled.${TAG}.nupkg" \
-            "SQLite.Framework.Cipher/bin/Release/SQLite.Framework.Cipher.${TAG}.nupkg" \
             "SQLite.Framework.Base/bin/Release/SQLite.Framework.Base.${TAG}.nupkg" \
             "SQLite.Framework.DependencyInjection/bin/Release/SQLite.Framework.DependencyInjection.${TAG}.nupkg" \
             "SQLite.Framework.SourceGenerator/bin/Release/SQLite.Framework.SourceGenerator.${TAG}.nupkg"

@@ -5,9 +5,7 @@ namespace SQLite.Framework.Attributes;
 /// (so a search for <c>"sqli"</c> matches <c>"sqlite"</c>) at the cost of a larger index.
 /// Trigram requires SQLite 3.34 or newer.
 /// </summary>
-#if SQLITECIPHER
-[Obsolete("The trigram tokenizer is not available in SQLCipher's bundled SQLite. Use SQLite.Framework or SQLite.Framework.Bundled if you need trigram tokenization.", error: true)]
-#elif SQLITE_FRAMEWORK_OS_BUNDLED_SQLITE
+#if SQLITE_FRAMEWORK_OS_BUNDLED_SQLITE
 [UnsupportedOSPlatform("ios")]
 [SupportedOSPlatform("ios15.0")]
 #endif

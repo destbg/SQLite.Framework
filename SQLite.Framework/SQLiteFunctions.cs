@@ -180,9 +180,7 @@ public static class SQLiteFunctions
     /// <see cref="Hex" />. Translates to SQLite's <c>unhex(value)</c>. Requires SQLite 3.41.0
     /// or newer.
     /// </summary>
-#if SQLITECIPHER
-    [Obsolete("unhex is not available in SQLCipher's bundled SQLite. Use SQLite.Framework or SQLite.Framework.Bundled.", error: true)]
-#elif SQLITE_FRAMEWORK_OS_BUNDLED_SQLITE
+#if SQLITE_FRAMEWORK_OS_BUNDLED_SQLITE
     [UnsupportedOSPlatform("ios")]
     [SupportedOSPlatform("ios17.0")]
 #endif
@@ -196,9 +194,7 @@ public static class SQLiteFunctions
     /// <paramref name="ignoreChars" />. Translates to SQLite's <c>unhex(value, ignoreChars)</c>.
     /// Requires SQLite 3.41.0 or newer.
     /// </summary>
-#if SQLITECIPHER
-    [Obsolete("unhex is not available in SQLCipher's bundled SQLite. Use SQLite.Framework or SQLite.Framework.Bundled.", error: true)]
-#elif SQLITE_FRAMEWORK_OS_BUNDLED_SQLITE
+#if SQLITE_FRAMEWORK_OS_BUNDLED_SQLITE
     [UnsupportedOSPlatform("ios")]
     [SupportedOSPlatform("ios17.0")]
 #endif

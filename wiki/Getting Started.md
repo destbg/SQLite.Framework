@@ -87,7 +87,7 @@ Behavior:
 - At connection-open time the framework reads sqlite's version and throws if the loaded SQLite is below the floor.
 - A method that needs a newer SQLite version than the floor throws an exception.
 
-The enum is available on `SQLite.Framework` (where the loaded SQLite comes from the OS and the version varies by device) and on `SQLite.Framework.Base` (where you bring your own provider). The `SQLite.Framework.Bundled` and `SQLite.Framework.Cipher` packages ship a SQLite with a known version, so the enum only has `Unspecified` in those.
+The enum is available on `SQLite.Framework` (where the loaded SQLite comes from the OS and the version varies by device) and on `SQLite.Framework.Base` (where you bring your own provider). `SQLite.Framework.Bundled` ships a fixed version of SQLite, so the enum only has `Unspecified` there.
 
 See [Choosing a SQLite Version](Choosing%20a%20SQLite%20Version) for how to pick the floor for each kind of app and what each floor enables.
 

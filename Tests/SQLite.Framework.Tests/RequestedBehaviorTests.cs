@@ -8,7 +8,6 @@ namespace SQLite.Framework.Tests;
 
 public class RequestedBehaviorTests
 {
-#if !SQLITECIPHER
     [Fact]
     public void Trigram_DefaultSettings_OmitsExplicitFlags()
     {
@@ -101,7 +100,6 @@ public class RequestedBehaviorTests
 
         Assert.Equal(0, count);
     }
-#endif
 
     [Fact]
     public void CustomConverter_NotNullColumnRejectsNull()

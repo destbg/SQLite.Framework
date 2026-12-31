@@ -144,9 +144,7 @@ public static class SQLiteDateFunctions
     /// Translates to SQLite's <c>timediff(when1, when2)</c>. Returns the difference between two
     /// time values as a string. Requires SQLite 3.43.0 or newer.
     /// </summary>
-#if SQLITECIPHER
-    [Obsolete("timediff is not available in SQLCipher's bundled SQLite. Use SQLite.Framework or SQLite.Framework.Bundled.", error: true)]
-#elif SQLITE_FRAMEWORK_OS_BUNDLED_SQLITE
+#if SQLITE_FRAMEWORK_OS_BUNDLED_SQLITE
     [UnsupportedOSPlatform("ios")]
     [SupportedOSPlatform("ios17.0")]
 #endif
@@ -159,9 +157,7 @@ public static class SQLiteDateFunctions
     /// Translates to SQLite's <c>timediff(when1, when2)</c> with numeric time values. SQLite
     /// reads each number as a Julian day. Requires SQLite 3.43.0 or newer.
     /// </summary>
-#if SQLITECIPHER
-    [Obsolete("timediff is not available in SQLCipher's bundled SQLite. Use SQLite.Framework or SQLite.Framework.Bundled.", error: true)]
-#elif SQLITE_FRAMEWORK_OS_BUNDLED_SQLITE
+#if SQLITE_FRAMEWORK_OS_BUNDLED_SQLITE
     [UnsupportedOSPlatform("ios")]
     [SupportedOSPlatform("ios17.0")]
 #endif

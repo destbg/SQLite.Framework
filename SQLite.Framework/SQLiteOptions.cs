@@ -39,12 +39,6 @@ public sealed class SQLiteOptions
     public required bool IsForeignKeysEnabled { get; init; }
 
     /// <summary>
-    /// The encryption key for a SQLCipher database. <see langword="null" /> when no key is set.
-    /// Only applied when the framework is compiled with <c>SQLITECIPHER</c>.
-    /// </summary>
-    public required string? EncryptionKey { get; init; }
-
-    /// <summary>
     /// The minimum SQLite version the application is willing to commit to. Defaults to
     /// <see cref="SQLiteMinimumVersion.Unspecified" />, which disables enforcement. When set
     /// to a non-default value, <see cref="SQLiteDatabase" /> verifies that the loaded SQLite is

@@ -1,4 +1,3 @@
-#if !SQLITECIPHER
 using System.ComponentModel.DataAnnotations;
 using System.ComponentModel.DataAnnotations.Schema;
 using System.Text.Json.Serialization;
@@ -61,4 +60,3 @@ public class JsonbNamingPolicyMemberTests
         Assert.Equal([7, 8], scores);
     }
 }
-#endif

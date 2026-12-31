@@ -103,9 +103,6 @@ public class AttachedTableThroughRepositoryMethodFilterTests
     private static SQLiteDatabase OpenAux(string path)
     {
         SQLiteOptionsBuilder builder = new(path);
-#if SQLITECIPHER
-        builder.UseEncryptionKey("test-key");
-#endif
         builder.AddQueryFilter<H25kRepoNote>(n => !n.Archived);
         return new SQLiteDatabase(builder.Build());
     }

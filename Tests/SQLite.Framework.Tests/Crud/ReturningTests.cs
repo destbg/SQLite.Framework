@@ -787,7 +787,6 @@ public class ReturningTests
         Assert.Equal([11.0], prices);
     }
 
-#if !SQLITECIPHER
     [Fact]
     public void TableReturning_Add_JsonbColumn_AppliesColumnSqlExpression()
     {
@@ -806,7 +805,6 @@ public class ReturningTests
         Assert.Equal("Alice", inserted!.Person.Name);
         Assert.Equal("Shelbyville", inserted.Person.Home.City);
     }
-#endif
 }
 
 public class ReturningAuto

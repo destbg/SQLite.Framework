@@ -1,6 +1,6 @@
 using System.Linq.Expressions;
 using System.Reflection;
-#if !SQLITE_FRAMEWORK_BUNDLED && !SQLITECIPHER && !NO_SQLITEPCL_RAW_BATTERIES
+#if !SQLITE_FRAMEWORK_BUNDLED && !NO_SQLITEPCL_RAW_BATTERIES
 using SQLite.Framework.Enums;
 #endif
 using SQLite.Framework.Extensions;
@@ -553,7 +553,7 @@ public class AggregateFilterTests
         Assert.Contains("FILTER predicate could not be resolved", ex.Message);
     }
 
-#if !SQLITE_FRAMEWORK_BUNDLED && !SQLITECIPHER && !NO_SQLITEPCL_RAW_BATTERIES
+#if !SQLITE_FRAMEWORK_BUNDLED && !NO_SQLITEPCL_RAW_BATTERIES
     [Fact]
     public void AggregateFilter_RequiresMinimumVersion3_30()
     {

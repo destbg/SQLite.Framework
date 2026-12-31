@@ -44,9 +44,6 @@ public class BackupTests
             Assert.True(File.Exists(path));
 
             SQLiteOptionsBuilder reopenBuilder = new(path);
-#if SQLITECIPHER
-            reopenBuilder.UseEncryptionKey("test-key");
-#endif
 #if SQLITE_FRAMEWORK_SOURCE_GENERATOR
             reopenBuilder.UseGeneratedMaterializers();
 #endif

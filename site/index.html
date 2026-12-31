@@ -713,7 +713,7 @@ LIMIT @p1;</code></pre>
                             </tr>
                             <tr>
                                 <td>Encryption (SQLCipher)</td>
-                                <td class="compare-us"><span class="pill pill-yes">Yes</span></td>
+                                <td class="compare-us"><span class="pill pill-partial">Via .Base</span></td>
                                 <td><span class="pill pill-no">No</span></td>
                                 <td><span class="pill pill-yes">Yes</span></td>
                             </tr>
@@ -733,7 +733,7 @@ LIMIT @p1;</code></pre>
             <div class="container">
                 <h2 data-reveal>Choose a SQLite NuGet package</h2>
                 <p class="section-sub"
-                   data-reveal>One C# API with system SQLite, bundled SQLite, SQLCipher or your own provider.</p>
+                   data-reveal>One C# API with system SQLite, bundled SQLite or your own provider.</p>
                 <div class="packages-grid">
                     <article class="package-card"
                              data-reveal>
@@ -748,13 +748,8 @@ LIMIT @p1;</code></pre>
                     </article>
                     <article class="package-card"
                              data-reveal>
-                        <h3>SQLite.Framework<span class="package-suffix">.Cipher</span></h3>
-                        <p>Encrypt SQLite databases with SQLCipher. Set the key with UseEncryptionKey.</p>
-                    </article>
-                    <article class="package-card"
-                             data-reveal>
                         <h3>SQLite.Framework<span class="package-suffix">.Base</span></h3>
-                        <p>Choose your own SQLitePCLRaw provider. No SQLite binary is included.</p>
+                        <p>Choose your own SQLitePCLRaw provider, including SQLCipher for encrypted databases.</p>
                     </article>
                 </div>
             </div>
@@ -780,8 +775,8 @@ LIMIT @p1;</code></pre>
                     </details>
                     <details>
                         <summary>How do I encrypt a SQLite database in C#?</summary>
-                        <p>Yes. Use the SQLite.Framework.Cipher package, which ships SQLCipher. Call UseEncryptionKey on
-                            the options builder.</p>
+                        <p>Use SQLite.Framework.Base with a SQLCipher provider and native library. Set the key in
+                            OnDatabaseConnecting. See the <a href="/Docs/Platform-Support#encryption">encryption example</a>.</p>
                     </details>
                     <details>
                         <summary>Which .NET and SQLite versions are supported?</summary>

@@ -74,17 +74,11 @@ internal static class FtsMappingReader
     {
         Unicode61TokenizerAttribute? unicode = type.GetCustomAttribute<Unicode61TokenizerAttribute>();
         PorterTokenizerAttribute? porter = type.GetCustomAttribute<PorterTokenizerAttribute>();
-#if !SQLITECIPHER
         TrigramTokenizerAttribute? trigram = type.GetCustomAttribute<TrigramTokenizerAttribute>();
-#endif
         AsciiTokenizerAttribute? ascii = type.GetCustomAttribute<AsciiTokenizerAttribute>();
         CustomTokenizerAttribute? custom = type.GetCustomAttribute<CustomTokenizerAttribute>();
 
-#if SQLITECIPHER
-        int count = (unicode != null ? 1 : 0) + (porter != null ? 1 : 0) + (ascii != null ? 1 : 0) + (custom != null ? 1 : 0);
-#else
         int count = (unicode != null ? 1 : 0) + (porter != null ? 1 : 0) + (trigram != null ? 1 : 0) + (ascii != null ? 1 : 0) + (custom != null ? 1 : 0);
-#endif
 
         if (count > 1)
         {
@@ -96,7 +90,6 @@ internal static class FtsMappingReader
             return Render(custom.Name, custom.Arguments);
         }
 
-#if !SQLITECIPHER
         if (trigram != null)
         {
             List<string> trigramArgs = [];
@@ -112,7 +105,6 @@ internal static class FtsMappingReader
             }
             return Render("trigram", [.. trigramArgs]);
         }
-#endif
 
         if (ascii != null)
         {

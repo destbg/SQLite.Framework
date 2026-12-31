@@ -37,7 +37,7 @@ public class MigrationColumnStepAttachedScopeTests
             }
 
             using TestDatabase main = new();
-            main.AttachDatabase(auxPath, "secqauxa", AuxEncryptionKey);
+            main.AttachDatabase(auxPath, "secqauxa");
 
             main.Schema.Migrations()
                 .Version(1, m => m.RenameColumn<SecQRenameScopeRow>("OldName", "NewName"))
@@ -66,7 +66,7 @@ public class MigrationColumnStepAttachedScopeTests
             }
 
             using TestDatabase main = new();
-            main.AttachDatabase(auxPath, "secqauxb", AuxEncryptionKey);
+            main.AttachDatabase(auxPath, "secqauxb");
 
             main.Schema.Migrations()
                 .Version(1, m => m.DropColumn<SecQDropScopeRow>("OldName"))
@@ -82,19 +82,9 @@ public class MigrationColumnStepAttachedScopeTests
         }
     }
 
-    private static string? AuxEncryptionKey =>
-#if SQLITECIPHER
-        "test-key";
-#else
-        null;
-#endif
-
     private static SQLiteDatabase OpenAux(string path)
     {
         SQLiteOptionsBuilder builder = new(path);
-#if SQLITECIPHER
-        builder.UseEncryptionKey("test-key");
-#endif
         return new SQLiteDatabase(builder.Build());
     }
 

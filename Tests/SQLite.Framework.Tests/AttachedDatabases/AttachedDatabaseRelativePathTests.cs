@@ -37,9 +37,6 @@ public class AttachedDatabaseRelativePathTests
             main.Table<SecERelOwner>().Add(new SecERelOwner { Id = 1 });
 
             SQLiteOptionsBuilder auxBuilder = new(relativePath);
-#if SQLITECIPHER
-            auxBuilder.UseEncryptionKey("test-key");
-#endif
             using SQLiteDatabase aux = new(auxBuilder.Build());
             aux.Table<SecERelNote>().Schema.CreateTable();
             aux.Table<SecERelNote>().Add(new SecERelNote { Id = 1, OwnerId = 1, Text = "rel" });

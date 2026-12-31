@@ -30,7 +30,6 @@ public sealed class SQLiteOptionsBuilder
         OpenFlags = options.OpenFlags;
         IsWalMode = options.IsWalMode;
         IsForeignKeysEnabled = options.IsForeignKeysEnabled;
-        EncryptionKey = options.EncryptionKey;
         MinimumSqliteVersion = options.MinimumSqliteVersion;
         DateTimeStorage = options.DateTimeStorage;
         DateTimeFormat = options.DateTimeFormat;
@@ -133,11 +132,6 @@ public sealed class SQLiteOptionsBuilder
     public bool IsForeignKeysEnabled { get; set; } = true;
 
     /// <summary>
-    /// The encryption key for a SQLCipher database. Only applied when the framework is compiled with <c>SQLITECIPHER</c>.
-    /// </summary>
-    public string? EncryptionKey { get; set; }
-
-    /// <summary>
     /// The minimum SQLite version the application is willing to commit to. Defaults to
     /// <see cref="SQLiteMinimumVersion.Unspecified" />, which disables enforcement. When set to
     /// a non-default value, <see cref="SQLiteDatabase" /> verifies that the loaded SQLite is at
@@ -146,9 +140,8 @@ public sealed class SQLiteOptionsBuilder
     /// <see cref="UseMinimumSqliteVersion" />. Available on the main <c>SQLite.Framework</c>
     /// package (where the loaded SQLite comes from the OS and the version varies by device) and
     /// on <c>SQLite.Framework.Base</c> (where you bring your own provider and the framework
-    /// cannot know the version ahead of time). On <c>SQLite.Framework.Bundled</c> and
-    /// <c>SQLite.Framework.Cipher</c> the loaded SQLite is shipped with the package, so the
-    /// enum is restricted to <see cref="SQLiteMinimumVersion.Unspecified" />.
+    /// cannot know the version ahead of time). The <c>SQLite.Framework.Bundled</c> package
+    /// ships a fixed SQLite version, so the only value is <see cref="SQLiteMinimumVersion.Unspecified" />.
     /// </summary>
     public SQLiteMinimumVersion MinimumSqliteVersion { get; set; } = SQLiteMinimumVersion.Unspecified;
 
@@ -441,15 +434,6 @@ public sealed class SQLiteOptionsBuilder
     }
 
     /// <summary>
-    /// Sets the encryption key for a SQLCipher database.
-    /// </summary>
-    public SQLiteOptionsBuilder UseEncryptionKey(string key)
-    {
-        EncryptionKey = key;
-        return this;
-    }
-
-    /// <summary>
     /// Declares the minimum SQLite version the application is willing to commit to. When the
     /// floor is not <see cref="SQLiteMinimumVersion.Unspecified" />, the framework verifies the
     /// loaded SQLite is at or above the floor when the database is first opened and rejects
@@ -609,9 +593,7 @@ public sealed class SQLiteOptionsBuilder
     /// <see cref="AddJsonContext" />: the JSON source generator roots every
     /// <c>[JsonSerializable]</c> property.
     /// </remarks>
-#if SQLITECIPHER
-    [Obsolete("JSONB is not available in SQLCipher's bundled SQLite. Use SQLite.Framework or SQLite.Framework.Bundled if you need JSONB support. Otherwise switch to AddJsonContext for plain JSON TEXT storage.", error: true)]
-#elif SQLITE_FRAMEWORK_OS_BUNDLED_SQLITE
+#if SQLITE_FRAMEWORK_OS_BUNDLED_SQLITE
     [UnsupportedOSPlatform("ios")]
 #endif
     public SQLiteOptionsBuilder AddJsonbContext(JsonSerializerContext context)
@@ -898,7 +880,6 @@ public sealed class SQLiteOptionsBuilder
             OpenFlags = OpenFlags,
             IsWalMode = IsWalMode,
             IsForeignKeysEnabled = IsForeignKeysEnabled,
-            EncryptionKey = EncryptionKey,
             MinimumSqliteVersion = MinimumSqliteVersion,
             DateTimeStorage = DateTimeStorage,
             DateTimeFormat = DateTimeFormat,

@@ -178,7 +178,7 @@ public class AnyLocalTuplePredicateTests
             []);
     }
 
-#if !SQLITE_FRAMEWORK_BUNDLED && !SQLITECIPHER && !NO_SQLITEPCL_RAW_BATTERIES
+#if !SQLITE_FRAMEWORK_BUNDLED && !NO_SQLITEPCL_RAW_BATTERIES
     [Fact]
     public void MultiColumnBelowRowValueVersionUsesNullSafeEquality()
     {

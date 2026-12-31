@@ -141,7 +141,6 @@ internal partial class QueryableVisitor
         SQLiteExpression innerExpression = Selects[0];
         SQLiteExpression select;
 
-#if !SQLITECIPHER
         if (OrderBys.Count > 0)
         {
 #if SQLITE_FRAMEWORK_VERSION_AWARE
@@ -177,7 +176,6 @@ internal partial class QueryableVisitor
             OrderBys.Clear();
         }
         else
-#endif
         {
             SQLiteParameter[]? parameters = ParameterHelpers.CombineParameters(innerExpression, separatorExpression);
             select = SQLiteExpression.Binary(

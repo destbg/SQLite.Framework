@@ -74,9 +74,6 @@ public class VacuumTests
             db.VacuumInto(destPath);
 
             SQLiteOptionsBuilder cloneBuilder = new(destPath);
-#if SQLITECIPHER
-            cloneBuilder.UseEncryptionKey("test-key");
-#endif
             using SQLiteDatabase clone = new(cloneBuilder.Build());
             Book copied = clone.Table<Book>().First();
             Assert.Equal(1, copied.Id);
@@ -194,9 +191,6 @@ public class VacuumTests
             await db.VacuumIntoAsync(destPath);
 
             SQLiteOptionsBuilder cloneBuilder = new(destPath);
-#if SQLITECIPHER
-            cloneBuilder.UseEncryptionKey("test-key");
-#endif
             using SQLiteDatabase clone = new(cloneBuilder.Build());
             Book row = clone.Table<Book>().First();
             Assert.Equal("async", row.Title);

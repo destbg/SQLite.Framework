@@ -23,13 +23,6 @@ public class H22cScopeVaultView
 
 public class AttachedDatabaseViewScopeTests
 {
-    private static string? AuxEncryptionKey =>
-#if SQLITECIPHER
-        "test-key";
-#else
-        null;
-#endif
-
     [Fact]
     public void DropViewByNameLeavesTheAttachedDatabaseViewInPlace()
     {
@@ -42,7 +35,7 @@ public class AttachedDatabaseViewScopeTests
             }
 
             using TestDatabase main = new();
-            main.AttachDatabase(auxPath, "h22caux", AuxEncryptionKey);
+            main.AttachDatabase(auxPath, "h22caux");
 
             Assert.False(main.Schema.ViewExists("H22cScopeVaultView"));
             main.Schema.DropView("H22cScopeVaultView");
@@ -68,7 +61,7 @@ public class AttachedDatabaseViewScopeTests
             }
 
             using TestDatabase main = new();
-            main.AttachDatabase(auxPath, "h22caux", AuxEncryptionKey);
+            main.AttachDatabase(auxPath, "h22caux");
 
             Assert.False(main.Schema.ViewExists<H22cScopeVaultView>());
             main.Schema.DropView<H22cScopeVaultView>();
@@ -94,7 +87,7 @@ public class AttachedDatabaseViewScopeTests
             }
 
             using TestDatabase main = new();
-            main.AttachDatabase(auxPath, "h22caux", AuxEncryptionKey);
+            main.AttachDatabase(auxPath, "h22caux");
             main.Schema.DropView("H22cScopeVaultView");
 
             List<string> expected = Vaults().OrderBy(v => v.Id).Select(v => v.Name).ToList();
@@ -135,9 +128,6 @@ public class AttachedDatabaseViewScopeTests
     private static SQLiteDatabase OpenAux(string path)
     {
         SQLiteOptionsBuilder builder = new(path);
-#if SQLITECIPHER
-        builder.UseEncryptionKey("test-key");
-#endif
         return new SQLiteDatabase(builder.Build());
     }
 

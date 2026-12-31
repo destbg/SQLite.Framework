@@ -353,28 +353,6 @@ public class SupplementalQueryTests3
         Assert.Equal(42, inserted.Id);
     }
 
-#if SQLITECIPHER
-    [Fact]
-    public void OpenTransactionConnection_WithoutEncryptionKey_DoesNotApplyKeyPragma()
-    {
-        string path = $"NoKeyCipher_{Guid.NewGuid():N}.db3";
-        try
-        {
-            SQLiteOptionsBuilder builder = new(path);
-            using SQLiteDatabase db = new(builder.Build());
-            db.Table<Book>().Schema.CreateTable();
-
-            using SQLiteTransaction tx = db.BeginTransaction();
-            db.Table<Book>().Add(new Book { Id = 1, Title = "x", AuthorId = 1, Price = 1 });
-            tx.Commit();
-        }
-        finally
-        {
-            if (File.Exists(path)) File.Delete(path);
-        }
-    }
-#endif
-
     [Fact]
     public void BlockReadsDuringTransaction_NotifyEndedWithoutStarted_DoesNotSignal()
     {

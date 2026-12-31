@@ -21,7 +21,7 @@ public class AttachDatabaseTests
                 auxDb.Table<Book>().Add(new Book { Id = 1, Title = "from-aux", AuthorId = 1, Price = 1 });
             }
 
-            main.AttachDatabase(auxPath, "aux", AuxEncryptionKey);
+            main.AttachDatabase(auxPath, "aux");
 
             List<Book> rows = main.Query<Book>("SELECT BookId AS Id, BookTitle AS Title, BookAuthorId AS AuthorId, BookPrice AS Price FROM aux.Books");
             Assert.Single(rows);
@@ -49,7 +49,7 @@ public class AttachDatabaseTests
                 auxDb.Table<Book>().Schema.CreateTable();
             }
 
-            main.AttachDatabase(auxPath, "aux", AuxEncryptionKey);
+            main.AttachDatabase(auxPath, "aux");
             main.DetachDatabase("aux");
 
             Assert.ThrowsAny<Exception>(() => main.Query<Book>("SELECT * FROM aux.Books"));
@@ -78,7 +78,7 @@ public class AttachDatabaseTests
     public void AttachDatabase_NullPath_Throws()
     {
         using TestDatabase main = new();
-        Assert.Throws<ArgumentNullException>(() => main.AttachDatabase(null!, "aux"));
+        Assert.Throws<ArgumentNullException>("path", () => main.AttachDatabase(path: null!, schemaName: "aux"));
     }
 
     [Fact]
@@ -94,7 +94,7 @@ public class AttachDatabaseTests
                 auxDb.Table<Book>().Schema.CreateTable();
             }
 
-            main.AttachDatabase(auxPath, "aux", AuxEncryptionKey);
+            main.AttachDatabase(auxPath, "aux");
             main.DetachDatabase("aux");
         }
         finally
@@ -109,18 +109,8 @@ public class AttachDatabaseTests
     private static SQLiteDatabase OpenAux(string path)
     {
         SQLiteOptionsBuilder builder = new(path);
-#if SQLITECIPHER
-        builder.UseEncryptionKey("test-key");
-#endif
         return new SQLiteDatabase(builder.Build());
     }
-
-    private static string? AuxEncryptionKey =>
-#if SQLITECIPHER
-        "test-key";
-#else
-        null;
-#endif
 
     [Fact]
     public void DetachDatabase_InvalidSchemaName_Throws()
@@ -141,7 +131,7 @@ public class AttachDatabaseTests
                 auxDb.Table<Book>().Schema.CreateTable();
             }
 
-            await main.AttachDatabaseAsync(auxPath, "auxAsync", AuxEncryptionKey, TestContext.Current.CancellationToken);
+            await main.AttachDatabaseAsync(auxPath, "auxAsync", TestContext.Current.CancellationToken);
             await main.DetachDatabaseAsync("auxAsync", TestContext.Current.CancellationToken);
 
             Assert.ThrowsAny<Exception>(() => main.Query<Book>("SELECT * FROM auxAsync.Books"));

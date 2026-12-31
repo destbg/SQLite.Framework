@@ -335,7 +335,6 @@ public class JsonPolymorphicDiscriminatorTests
         Assert.True(options.TypeConverters.ContainsKey(typeof(PolyY)));
     }
 
-#if !SQLITECIPHER
     [Fact]
     public void Jsonb_Add_DirectDerived_StoresDiscriminator()
     {
@@ -362,7 +361,6 @@ public class JsonPolymorphicDiscriminatorTests
         Assert.Equal("""{"type":"y","Y":22}""",
             db.ExecuteScalar<string>("""SELECT json("Data") FROM "PolyContainers" WHERE "Id" = 1"""));
     }
-#endif
 
     private static TestDatabase Db()
     {

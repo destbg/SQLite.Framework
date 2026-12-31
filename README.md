@@ -56,7 +56,7 @@ The same content is also mirrored on the [GitHub Wiki](https://github.com/destbg
 
 ### AI coding agents
 
-All six NuGet packages include an agent skill. After restore, an agent can read it from the NuGet package cache. Automated discovery of the skills depend on the agent and its tooling. See [AI Assistance](https://sqlite-framework.net/Docs/AI-Assistance) for details.
+All five NuGet packages include an agent skill. After restore, an agent can read it from the NuGet package cache. Automated discovery of the skills depend on the agent and its tooling. See [AI Assistance](https://sqlite-framework.net/Docs/AI-Assistance) for details.
 
 ## Installation
 
@@ -64,16 +64,15 @@ All six NuGet packages include an agent skill. After restore, an agent can read 
 dotnet add package SQLite.Framework
 ```
 
-The provider packages all expose the same API and assembly name, so you can swap between them without touching code:
+Choose one provider package for your app. All three expose the same API and assembly name.
 
 | Package | Use when |
 |---|---|
 | `SQLite.Framework` | Default. Uses the SQLite version that ships with the OS. |
 | `SQLite.Framework.Bundled` | Ships its own SQLite binary. Use when the OS-bundled SQLite is too old. |
-| `SQLite.Framework.Cipher` | Uses SQLCipher for encrypted databases. |
-| `SQLite.Framework.Base` | Bring-your-own SQLitePCLRaw provider. |
+| `SQLite.Framework.Base` | Supply your own SQLitePCLRaw provider, including [SQLCipher for encrypted databases](https://sqlite-framework.net/Docs/Platform-Support#encryption). |
 
-JSON, JSONB, FTS5, R-Tree and window functions are built into all four.
+All three expose JSON, JSONB, FTS5, R-Tree and window functions. Support depends on the native SQLite build.
 
 ## Quick Start
 

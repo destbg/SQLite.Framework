@@ -231,7 +231,6 @@ public class ShadowColumnQueryTests
         Assert.Equal("SELECT s0.\"Data\" AS \"4\"\nFROM \"ShQ\" AS s0", sql);
     }
 
-#if !SQLITECIPHER
     [Fact]
     public void TypeConverter_JsonbShadowColumn_WrapsValueWithJson()
     {
@@ -246,7 +245,6 @@ public class ShadowColumnQueryTests
 
         Assert.Equal("SELECT json(s0.\"Data\") AS \"4\"\nFROM \"ShQ\" AS s0", sql);
     }
-#endif
 
     [Fact]
     public void ProjectionParameter_Throws()

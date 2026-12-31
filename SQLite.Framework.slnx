@@ -16,7 +16,6 @@
     <Project Path="Tests/SQLite.Framework.Tests.AotMigrate/SQLite.Framework.Tests.AotMigrate.csproj" />
     <Project Path="Tests/SQLite.Framework.Tests.Base/SQLite.Framework.Tests.Base.csproj" />
     <Project Path="Tests/SQLite.Framework.Tests.Bundled/SQLite.Framework.Tests.Bundled.csproj" />
-    <Project Path="Tests/SQLite.Framework.Tests.Cipher/SQLite.Framework.Tests.Cipher.csproj" />
     <Project Path="Tests/SQLite.Framework.Tests.DependencyInjection/SQLite.Framework.Tests.DependencyInjection.csproj" />
     <Project Path="Tests/SQLite.Framework.Tests.NoOp/SQLite.Framework.Tests.NoOp.csproj" />
     <Project Path="Tests/SQLite.Framework.Tests.SourceGenerator/SQLite.Framework.Tests.SourceGenerator.csproj" />
@@ -24,7 +23,6 @@
   </Folder>
   <Project Path="SQLite.Framework.Base/SQLite.Framework.Base.csproj" />
   <Project Path="SQLite.Framework.Bundled/SQLite.Framework.Bundled.csproj" />
-  <Project Path="SQLite.Framework.Cipher/SQLite.Framework.Cipher.csproj" />
   <Project Path="SQLite.Framework.DependencyInjection/SQLite.Framework.DependencyInjection.csproj" />
   <Project Path="SQLite.Framework.SourceGenerator/SQLite.Framework.SourceGenerator.csproj" />
   <Project Path="SQLite.Framework/SQLite.Framework.csproj" />

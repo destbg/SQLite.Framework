@@ -35,11 +35,7 @@ internal static class TypeMetadata
         }
 
         Type def = ct.GetGenericTypeDefinition();
-#if SQLITECIPHER
-        return def == typeof(SQLiteJsonConverter<>);
-#else
         return def == typeof(SQLiteJsonConverter<>) || def == typeof(SQLiteJsonbConverter<>);
-#endif
     }
 
     public static bool TryResolveWriteConverter(this SQLiteOptions options, Type? declaredType, object value, [NotNullWhen(true)] out ISQLiteTypeConverter? converter)

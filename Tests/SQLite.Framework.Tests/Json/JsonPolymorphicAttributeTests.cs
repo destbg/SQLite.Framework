@@ -222,7 +222,6 @@ public class JsonPolymorphicAttributeTests
         Assert.Equal(4.5, Assert.IsType<AttrCircle>(actual.Shape).Radius);
     }
 
-#if !SQLITECIPHER
     [Fact]
     public void Jsonb_WholeEntityRead_ReturnsRuntimeType()
     {
@@ -238,7 +237,6 @@ public class JsonPolymorphicAttributeTests
 
         Assert.Equal(3, Assert.IsType<AttrSquare>(actual.Shape).Side);
     }
-#endif
 
     private static TestDatabase Db()
     {
